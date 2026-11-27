@@ -1,0 +1,485 @@
+{
+  "scope": "protocol only; no model forecasts or numerical covariance",
+  "rows": [
+    {
+      "dataset": "ETTh1",
+      "horizon": 336,
+      "variant": "full",
+      "dimension": 27,
+      "channels": 7,
+      "window": 672,
+      "settings": 14,
+      "block_origins": 35630,
+      "k_min": 2,
+      "k_median": 5.0,
+      "k_max": 29,
+      "rank_deficient_ratio_k_lt_d": 0.9285714285714286,
+      "k_le_2_ratio": 0.0010103845074375527,
+      "last_block_k": [
+        2,
+        3.0,
+        3
+      ]
+    },
+    {
+      "dataset": "ETTh1",
+      "horizon": 336,
+      "variant": "full_horizon_wait",
+      "dimension": 27,
+      "channels": 7,
+      "window": 672,
+      "settings": 14,
+      "block_origins": 2545,
+      "k_min": 2,
+      "k_median": 3.0,
+      "k_max": 3,
+      "rank_deficient_ratio_k_lt_d": 1.0,
+      "k_le_2_ratio": 0.014145383104125737,
+      "last_block_k": [
+        2,
+        3.0,
+        3
+      ]
+    },
+    {
+      "dataset": "ETTh1",
+      "horizon": 720,
+      "variant": "full",
+      "dimension": 27,
+      "channels": 7,
+      "window": 672,
+      "settings": 14,
+      "block_origins": 64830,
+      "k_min": 1,
+      "k_median": 3.0,
+      "k_max": 29,
+      "rank_deficient_ratio_k_lt_d": 0.9666666666666667,
+      "k_le_2_ratio": 0.37268240012339965,
+      "last_block_k": [
+        1,
+        2.0,
+        2
+      ]
+    },
+    {
+      "dataset": "ETTh1",
+      "horizon": 720,
+      "variant": "full_horizon_wait",
+      "dimension": 27,
+      "channels": 7,
+      "window": 672,
+      "settings": 14,
+      "block_origins": 2161,
+      "k_min": 1,
+      "k_median": 2.0,
+      "k_max": 2,
+      "rank_deficient_ratio_k_lt_d": 1.0,
+      "k_le_2_ratio": 1.0,
+      "last_block_k": [
+        1,
+        2.0,
+        2
+      ]
+    },
+    {
+      "dataset": "ETTh2",
+      "horizon": 336,
+      "variant": "full",
+      "dimension": 27,
+      "channels": 7,
+      "window": 672,
+      "settings": 14,
+      "block_origins": 35630,
+      "k_min": 2,
+      "k_median": 5.0,
+      "k_max": 29,
+      "rank_deficient_ratio_k_lt_d": 0.9285714285714286,
+      "k_le_2_ratio": 0.0010103845074375527,
+      "last_block_k": [
+        2,
+        3.0,
+        3
+      ]
+    },
+    {
+      "dataset": "ETTh2",
+      "horizon": 336,
+      "variant": "full_horizon_wait",
+      "dimension": 27,
+      "channels": 7,
+      "window": 672,
+      "settings": 14,
+      "block_origins": 2545,
+      "k_min": 2,
+      "k_median": 3.0,
+      "k_max": 3,
+      "rank_deficient_ratio_k_lt_d": 1.0,
+      "k_le_2_ratio": 0.014145383104125737,
+      "last_block_k": [
+        2,
+        3.0,
+        3
+      ]
+    },
+    {
+      "dataset": "ETTh2",
+      "horizon": 720,
+      "variant": "full",
+      "dimension": 27,
+      "channels": 7,
+      "window": 672,
+      "settings": 14,
+      "block_origins": 64830,
+      "k_min": 1,
+      "k_median": 3.0,
+      "k_max": 29,
+      "rank_deficient_ratio_k_lt_d": 0.9666666666666667,
+      "k_le_2_ratio": 0.37268240012339965,
+      "last_block_k": [
+        1,
+        2.0,
+        2
+      ]
+    },
+    {
+      "dataset": "ETTh2",
+      "horizon": 720,
+      "variant": "full_horizon_wait",
+      "dimension": 27,
+      "channels": 7,
+      "window": 672,
+      "settings": 14,
+      "block_origins": 2161,
+      "k_min": 1,
+      "k_median": 2.0,
+      "k_max": 2,
+      "rank_deficient_ratio_k_lt_d": 1.0,
+      "k_le_2_ratio": 1.0,
+      "last_block_k": [
+        1,
+        2.0,
+        2
+      ]
+    },
+    {
+      "dataset": "ETTm1",
+      "horizon": 336,
+      "variant": "full",
+      "dimension": 27,
+      "channels": 7,
+      "window": 2688,
+      "settings": 14,
+      "block_origins": 156590,
+      "k_min": 8,
+      "k_median": 15.5,
+      "k_max": 113,
+      "rank_deficient_ratio_k_lt_d": 0.7142857142857143,
+      "k_le_2_ratio": 0.0,
+      "last_block_k": [
+        8,
+        9.0,
+        9
+      ]
+    },
+    {
+      "dataset": "ETTm1",
+      "horizon": 336,
+      "variant": "full_horizon_wait",
+      "dimension": 27,
+      "channels": 7,
+      "window": 2688,
+      "settings": 14,
+      "block_origins": 11185,
+      "k_min": 8,
+      "k_median": 9.0,
+      "k_max": 9,
+      "rank_deficient_ratio_k_lt_d": 1.0,
+      "k_le_2_ratio": 0.0,
+      "last_block_k": [
+        8,
+        9.0,
+        9
+      ]
+    },
+    {
+      "dataset": "ETTm1",
+      "horizon": 720,
+      "variant": "full",
+      "dimension": 27,
+      "channels": 7,
+      "window": 2688,
+      "settings": 14,
+      "block_origins": 324030,
+      "k_min": 4,
+      "k_median": 8.0,
+      "k_max": 113,
+      "rank_deficient_ratio_k_lt_d": 0.8666666666666667,
+      "k_le_2_ratio": 0.0,
+      "last_block_k": [
+        4,
+        5.0,
+        5
+      ]
+    },
+    {
+      "dataset": "ETTm1",
+      "horizon": 720,
+      "variant": "full_horizon_wait",
+      "dimension": 27,
+      "channels": 7,
+      "window": 2688,
+      "settings": 14,
+      "block_origins": 10801,
+      "k_min": 4,
+      "k_median": 5.0,
+      "k_max": 5,
+      "rank_deficient_ratio_k_lt_d": 1.0,
+      "k_le_2_ratio": 0.0,
+      "last_block_k": [
+        4,
+        5.0,
+        5
+      ]
+    },
+    {
+      "dataset": "ETTm2",
+      "horizon": 336,
+      "variant": "full",
+      "dimension": 27,
+      "channels": 7,
+      "window": 2688,
+      "settings": 14,
+      "block_origins": 156590,
+      "k_min": 8,
+      "k_median": 15.5,
+      "k_max": 113,
+      "rank_deficient_ratio_k_lt_d": 0.7142857142857143,
+      "k_le_2_ratio": 0.0,
+      "last_block_k": [
+        8,
+        9.0,
+        9
+      ]
+    },
+    {
+      "dataset": "ETTm2",
+      "horizon": 336,
+      "variant": "full_horizon_wait",
+      "dimension": 27,
+      "channels": 7,
+      "window": 2688,
+      "settings": 14,
+      "block_origins": 11185,
+      "k_min": 8,
+      "k_median": 9.0,
+      "k_max": 9,
+      "rank_deficient_ratio_k_lt_d": 1.0,
+      "k_le_2_ratio": 0.0,
+      "last_block_k": [
+        8,
+        9.0,
+        9
+      ]
+    },
+    {
+      "dataset": "ETTm2",
+      "horizon": 720,
+      "variant": "full",
+      "dimension": 27,
+      "channels": 7,
+      "window": 2688,
+      "settings": 14,
+      "block_origins": 324030,
+      "k_min": 4,
+      "k_median": 8.0,
+      "k_max": 113,
+      "rank_deficient_ratio_k_lt_d": 0.8666666666666667,
+      "k_le_2_ratio": 0.0,
+      "last_block_k": [
+        4,
+        5.0,
+        5
+      ]
+    },
+    {
+      "dataset": "ETTm2",
+      "horizon": 720,
+      "variant": "full_horizon_wait",
+      "dimension": 27,
+      "channels": 7,
+      "window": 2688,
+      "settings": 14,
+      "block_origins": 10801,
+      "k_min": 4,
+      "k_median": 5.0,
+      "k_max": 5,
+      "rank_deficient_ratio_k_lt_d": 1.0,
+      "k_le_2_ratio": 0.0,
+      "last_block_k": [
+        4,
+        5.0,
+        5
+      ]
+    },
+    {
+      "dataset": "Electricity",
+      "horizon": 336,
+      "variant": "full",
+      "dimension": 27,
+      "channels": 321,
+      "window": 672,
+      "settings": 2,
+      "block_origins": 68950,
+      "k_min": 2,
+      "k_median": 5.0,
+      "k_max": 29,
+      "rank_deficient_ratio_k_lt_d": 0.9285714285714286,
+      "k_le_2_ratio": 0.000971718636693256,
+      "last_block_k": [
+        2,
+        3.0,
+        3
+      ]
+    },
+    {
+      "dataset": "Electricity",
+      "horizon": 336,
+      "variant": "full_horizon_wait",
+      "dimension": 27,
+      "channels": 321,
+      "window": 672,
+      "settings": 2,
+      "block_origins": 4925,
+      "k_min": 2,
+      "k_median": 3.0,
+      "k_max": 3,
+      "rank_deficient_ratio_k_lt_d": 1.0,
+      "k_le_2_ratio": 0.013604060913705585,
+      "last_block_k": [
+        2,
+        3.0,
+        3
+      ]
+    },
+    {
+      "dataset": "Electricity",
+      "horizon": 720,
+      "variant": "full",
+      "dimension": 27,
+      "channels": 321,
+      "window": 672,
+      "settings": 2,
+      "block_origins": 136230,
+      "k_min": 1,
+      "k_median": 3.0,
+      "k_max": 29,
+      "rank_deficient_ratio_k_lt_d": 0.9666666666666667,
+      "k_le_2_ratio": 0.37277398517213534,
+      "last_block_k": [
+        1,
+        2.0,
+        2
+      ]
+    },
+    {
+      "dataset": "Electricity",
+      "horizon": 720,
+      "variant": "full_horizon_wait",
+      "dimension": 27,
+      "channels": 321,
+      "window": 672,
+      "settings": 2,
+      "block_origins": 4541,
+      "k_min": 1,
+      "k_median": 2.0,
+      "k_max": 2,
+      "rank_deficient_ratio_k_lt_d": 1.0,
+      "k_le_2_ratio": 1.0,
+      "last_block_k": [
+        1,
+        2.0,
+        2
+      ]
+    },
+    {
+      "dataset": "Weather",
+      "horizon": 336,
+      "variant": "full",
+      "dimension": 27,
+      "channels": 21,
+      "window": 4032,
+      "settings": 14,
+      "block_origins": 142856,
+      "k_min": 12,
+      "k_median": 23.0,
+      "k_max": 169,
+      "rank_deficient_ratio_k_lt_d": 0.5714285714285714,
+      "k_le_2_ratio": 0.0,
+      "last_block_k": [
+        12,
+        13.0,
+        13
+      ]
+    },
+    {
+      "dataset": "Weather",
+      "horizon": 336,
+      "variant": "full_horizon_wait",
+      "dimension": 27,
+      "channels": 21,
+      "window": 4032,
+      "settings": 14,
+      "block_origins": 10204,
+      "k_min": 12,
+      "k_median": 13.0,
+      "k_max": 13,
+      "rank_deficient_ratio_k_lt_d": 1.0,
+      "k_le_2_ratio": 0.0,
+      "last_block_k": [
+        12,
+        13.0,
+        13
+      ]
+    },
+    {
+      "dataset": "Weather",
+      "horizon": 720,
+      "variant": "full",
+      "dimension": 27,
+      "channels": 21,
+      "window": 4032,
+      "settings": 14,
+      "block_origins": 294600,
+      "k_min": 6,
+      "k_median": 12.0,
+      "k_max": 169,
+      "rank_deficient_ratio_k_lt_d": 0.8,
+      "k_le_2_ratio": 0.0,
+      "last_block_k": [
+        6,
+        7.0,
+        7
+      ]
+    },
+    {
+      "dataset": "Weather",
+      "horizon": 720,
+      "variant": "full_horizon_wait",
+      "dimension": 27,
+      "channels": 21,
+      "window": 4032,
+      "settings": 14,
+      "block_origins": 9820,
+      "k_min": 6,
+      "k_median": 7.0,
+      "k_max": 7,
+      "rank_deficient_ratio_k_lt_d": 1.0,
+      "k_le_2_ratio": 0.0,
+      "last_block_k": [
+        6,
+        7.0,
+        7
+      ]
+    }
+  ]
+}

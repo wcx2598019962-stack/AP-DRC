@@ -1,0 +1,10 @@
+{
+  "task_id": "Electricity__timesfm__H336",
+  "fingerprint": "d4d37566f42e81d2ff6ece1ba7497188e5dd0d31a2f68646322e7732849e611a",
+  "sha256": {
+    "RESULT.json": "62dc4349ea5267b58dc4601addaea4ef6edd85dbca481e0dfe8e1dad3c431baa",
+    "per_origin.npz": "b15288a32307c9060bbfd0e7946718eba1c477f3e106ab968684e1bd55b67749"
+  },
+  "protocol_version": "trainF_valhalves_3seed_v1",
+  "when": "2026-11-20T06:35:17.058775+00:00"
+}

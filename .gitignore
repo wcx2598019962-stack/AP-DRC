@@ -1,0 +1,28 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large binaries, checkpoints, and raw proprietary datasets (do not commit to GitHub)
+*.zip
+*.tar
+*.tar.gz
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.npy
+*.xls
+*.xlsx
+*.parquet
+checkpoints/
+Raw_Transaction_Workbooks_Business_Data/

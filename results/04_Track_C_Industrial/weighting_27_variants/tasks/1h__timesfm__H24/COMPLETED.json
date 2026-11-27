@@ -1,0 +1,17 @@
+{
+  "fingerprint": {
+    "task": "1h__timesfm__H24",
+    "frozen_cache": "8bb7246f99dd60228bd6b8bad801836cb137027d23a6e2d2d6f6d5cc71d40dea",
+    "parquet": "f7a7008cd5ccd8805d06fac968a64a4a66a6d0e6fe026318027b33edf661d118",
+    "old_log1p_receipt": "44468e4f55915e30daf6cf49b0c712c29e58669e3526931c039e8f9e51c53619",
+    "locked": null,
+    "scripts": {
+      "trackc_wlog1p_local_runner.py": "b77f5e45f4e41ffe3d21ffa938fbb0550a50917eb94f4d1c90d73dcc31855c1a",
+      "trackc_wlog1p_overlay.py": "af88c32e26c7db1822db841655453770ec7e67de630faf25df7dd56a64945470",
+      "trackc_overlay.py": "12087d30a2150e949c711b0d91bea4fe6f13d8b0e4719ed45e41afd32ee8c27c"
+    }
+  },
+  "sha256": {
+    "RESULT.json": "092b161a16703671a65fd1875175e52f7da34e95b8483cec6cb7e5da15256219"
+  }
+}

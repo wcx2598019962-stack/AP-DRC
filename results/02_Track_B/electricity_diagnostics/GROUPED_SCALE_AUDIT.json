@@ -1,0 +1,122 @@
+{
+  "96": {
+    "scale_audit": {
+      "passed": true,
+      "population": "all complete test origins, leads and channels on normalized scale",
+      "forecast_mean": -0.0012731772453276808,
+      "target_mean": 0.013353832730547611,
+      "forecast_std": 0.9592126259105754,
+      "target_std": 1.0061354395275361,
+      "forecast_to_target_std_ratio": 0.9533633228951811,
+      "base_to_persistence_mse_ratio": 0.07846873769709958,
+      "float32_base": {
+        "MSE": 0.12459554804522982,
+        "MAE": 0.21208980383048887,
+        "WAPE": 0.2555912791700985
+      },
+      "cached_base": {
+        "MSE": 0.12459554804522982,
+        "MAE": 0.21208980383048887,
+        "WAPE": 0.2555912791700985
+      },
+      "cache_dtype": "float32",
+      "absolute_metric_drift": {
+        "MSE": 0.0,
+        "MAE": 0.0,
+        "WAPE": 0.0
+      }
+    },
+    "dtype": "float32",
+    "forecast_origins": 26113
+  },
+  "192": {
+    "scale_audit": {
+      "passed": true,
+      "population": "all complete test origins, leads and channels on normalized scale",
+      "forecast_mean": -0.0007149223510465307,
+      "target_mean": 0.0168315148129692,
+      "forecast_std": 0.9530848798232889,
+      "target_std": 1.0057678591408679,
+      "forecast_to_target_std_ratio": 0.9476191460695702,
+      "base_to_persistence_mse_ratio": 0.08945725131123942,
+      "float32_base": {
+        "MSE": 0.1427893060366596,
+        "MAE": 0.22944350251972687,
+        "WAPE": 0.2764460114017134
+      },
+      "cached_base": {
+        "MSE": 0.1427893060366596,
+        "MAE": 0.22944350251972687,
+        "WAPE": 0.2764460114017134
+      },
+      "cache_dtype": "float32",
+      "absolute_metric_drift": {
+        "MSE": 0.0,
+        "MAE": 0.0,
+        "WAPE": 0.0
+      }
+    },
+    "dtype": "float32",
+    "forecast_origins": 26017
+  },
+  "336": {
+    "scale_audit": {
+      "passed": true,
+      "population": "all complete test origins, leads and channels on normalized scale",
+      "forecast_mean": -0.00014441972674682807,
+      "target_mean": 0.02198252899127814,
+      "forecast_std": 0.9472454273790442,
+      "target_std": 1.0047496966157028,
+      "forecast_to_target_std_ratio": 0.9427675674545111,
+      "base_to_persistence_mse_ratio": 0.09920065079153637,
+      "float32_base": {
+        "MSE": 0.16049173975152062,
+        "MAE": 0.24731327877870918,
+        "WAPE": 0.29799504183440495
+      },
+      "cached_base": {
+        "MSE": 0.16049173975152062,
+        "MAE": 0.24731327877870918,
+        "WAPE": 0.29799504183440495
+      },
+      "cache_dtype": "float32",
+      "absolute_metric_drift": {
+        "MSE": 0.0,
+        "MAE": 0.0,
+        "WAPE": 0.0
+      }
+    },
+    "dtype": "float32",
+    "forecast_origins": 25873
+  },
+  "720": {
+    "scale_audit": {
+      "passed": true,
+      "population": "all complete test origins, leads and channels on normalized scale",
+      "forecast_mean": 0.01307200065883566,
+      "target_mean": 0.029913094639327772,
+      "forecast_std": 0.9380908916357087,
+      "target_std": 1.0024690143579762,
+      "forecast_to_target_std_ratio": 0.9357804363025645,
+      "base_to_persistence_mse_ratio": 0.12108326312910388,
+      "float32_base": {
+        "MSE": 0.19939516997309534,
+        "MAE": 0.28118977093739256,
+        "WAPE": 0.33878732593831995
+      },
+      "cached_base": {
+        "MSE": 0.19939516997309534,
+        "MAE": 0.28118977093739256,
+        "WAPE": 0.33878732593831995
+      },
+      "cache_dtype": "float32",
+      "absolute_metric_drift": {
+        "MSE": 0.0,
+        "MAE": 0.0,
+        "WAPE": 0.0
+      }
+    },
+    "dtype": "float32",
+    "forecast_origins": 25489
+  }
+}

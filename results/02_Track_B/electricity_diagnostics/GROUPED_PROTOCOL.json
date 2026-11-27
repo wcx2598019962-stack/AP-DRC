@@ -1,0 +1,75 @@
+{
+  "mode": "official_TimesFM3Evaluator_default_group32",
+  "horizons": [
+    96,
+    192,
+    336,
+    720
+  ],
+  "group_width": 32,
+  "groups": [
+    [
+      0,
+      32
+    ],
+    [
+      32,
+      64
+    ],
+    [
+      64,
+      96
+    ],
+    [
+      96,
+      128
+    ],
+    [
+      128,
+      160
+    ],
+    [
+      160,
+      192
+    ],
+    [
+      192,
+      224
+    ],
+    [
+      224,
+      256
+    ],
+    [
+      256,
+      288
+    ],
+    [
+      288,
+      320
+    ],
+    [
+      320,
+      321
+    ]
+  ],
+  "evaluator_sha256": "4ad0ddc5e264206cf6db706b493c2b4f20bf6698e89b990a4c37c15089971af2",
+  "defaults": {
+    "return_quantiles": true,
+    "use_symmetric_averaging": true,
+    "make_positive": true,
+    "sort_quantiles": true,
+    "use_znorm": false,
+    "padding_mode": "none",
+    "univariate": false
+  },
+  "origin_batch": 1,
+  "legacy_fingerprint": "d4d37566f42e81d2ff6ece1ba7497188e5dd0d31a2f68646322e7732849e611a",
+  "implementation_sha256": "2a6e64cf3aacca12c745359abcab7babcebcc7acf90f56da9c98669e0cf8a16c",
+  "cache_policy": {
+    "preferred": "float32",
+    "fallback": "float16",
+    "max_abs_strictly_below": 1000
+  },
+  "fingerprint": "31f7f95fcae2f7227304444fbf6ff46a395ccad462989dc1cc97fdb46b181b5b"
+}

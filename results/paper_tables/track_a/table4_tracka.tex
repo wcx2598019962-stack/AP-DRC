@@ -1,0 +1,62 @@
+% Requires \usepackage{booktabs,graphicx}. Input as a table float.
+\begin{table*}[t]
+\centering
+\small
+\caption{Track A generalization across five public benchmarks and four supervised backbones.}
+\label{tab:tracka-generalization}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Overall Summary (All 240 Settings)}} \\
+\addlinespace[2pt]
+Method & \shortstack{Avg. MSE\\Improv. (\%)} & \shortstack{Median MSE\\Improv. (\%)} & \shortstack{Avg. MAE\\Improv. (\%)} & \shortstack{WinRate\\vs. Base} & NTR $\downarrow$ & \shortstack{Worst-case\\Deg. (\%) $\downarrow$} & \shortstack{CPU latency\\(ms/origin) $\downarrow$} \\
+\midrule
+Base & 0.000 & 0.000 & 0.000 & 0.0\% (0/240) & 0.0\% (0/240) & 0.000 & 0.031 $\pm$ 0.026 \\
+Offline Ridge & 0.484 & 1.441 & -1.330 & 77.5\% (186/240) & 22.5\% (54/240) & 46.462 & \underline{1.213 $\pm$ 0.811} \\
+Damped EMA & 0.855 & 0.000 & 0.793 & 15.8\% (38/240) & 14.2\% (34/240) & 3.509 & \textbf{0.142 $\pm$ 0.112} \\
+Online Ridge Raw & 4.852 & 2.696 & 2.184 & 73.8\% (177/240) & 26.2\% (63/240) & 19.363 & 4.029 $\pm$ 2.791 \\
+RLS-FF & -2.422 & 1.435 & -2.251 & 55.8\% (134/240) & 44.2\% (106/240) & 64.508 & 1.488 $\pm$ 1.008 \\
+V6.5 Delta-Fixed & \underline{6.625} & \underline{4.156} & 2.938 & \underline{94.6\% (227/240)} & \underline{5.4\% (13/240)} & 5.439 & 4.029 $\pm$ 2.791 \\
+Shared V6 & 5.350 & 1.925 & \textbf{3.569} & 90.0\% (216/240) & 10.0\% (24/240) & \textbf{1.179} & 3.371 $\pm$ 2.711 \\
+Shared V6.5 (Ours) & \textbf{7.164} & \textbf{4.591} & \underline{3.453} & \textbf{97.1\% (233/240)} & \textbf{2.9\% (7/240)} & \underline{2.238} & 4.029 $\pm$ 2.791 \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textbf{Breakdown by Supervised Backbone (60 Settings Each)}} \\
+\addlinespace[2pt]
+Backbone & Method & Avg. MSE Improv. (\%) & WinRate vs. Base & NTR $\downarrow$ \\
+\midrule
+PatchTST & Offline Ridge & \underline{1.825} & \underline{83.3\% (50/60)} & 16.7\% (10/60) \\
+ & Damped EMA & -0.121 & 0.0\% (0/60) & \underline{13.3\% (8/60)} \\
+ & Online Ridge Raw & 0.902 & 60.0\% (36/60) & 40.0\% (24/60) \\
+ & Shared V6.5 (Ours) & \textbf{4.328} & \textbf{93.3\% (56/60)} & \textbf{6.7\% (4/60)} \\
+\addlinespace
+TimeXer & Offline Ridge & \underline{1.300} & \underline{85.0\% (51/60)} & \underline{15.0\% (9/60)} \\
+ & Damped EMA & -0.313 & 1.7\% (1/60) & 20.0\% (12/60) \\
+ & Online Ridge Raw & -0.333 & 60.0\% (36/60) & 40.0\% (24/60) \\
+ & Shared V6.5 (Ours) & \textbf{2.879} & \textbf{95.0\% (57/60)} & \textbf{5.0\% (3/60)} \\
+\addlinespace
+TimesNet & Offline Ridge & \underline{3.078} & \underline{85.0\% (51/60)} & \underline{15.0\% (9/60)} \\
+ & Damped EMA & -0.165 & 16.7\% (10/60) & 18.3\% (11/60) \\
+ & Online Ridge Raw & 2.371 & 75.0\% (45/60) & 25.0\% (15/60) \\
+ & Shared V6.5 (Ours) & \textbf{4.934} & \textbf{100.0\% (60/60)} & \textbf{0.0\% (0/60)} \\
+\addlinespace
+DLinear & Offline Ridge & -4.267 & \underline{56.7\% (34/60)} & 43.3\% (26/60) \\
+ & Damped EMA & 4.019 & 45.0\% (27/60) & \underline{5.0\% (3/60)} \\
+ & Online Ridge Raw & \underline{16.468} & \textbf{100.0\% (60/60)} & \textbf{0.0\% (0/60)} \\
+ & Shared V6.5 (Ours) & \textbf{16.516} & \textbf{100.0\% (60/60)} & \textbf{0.0\% (0/60)} \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+Improvements are computed per setting against Base. WinRate and negative transfer rate
+(NTR) count strictly better and worse MSE, respectively. Ties remain in the denominator.
+Worst-case degradation is the largest positive setting-level MSE increase.
+Bold and underlined values mark the best and second distinct values among calibration methods.
+CPU latency is mean $\pm$ sample SD across setting-level ms/origin values from replay
+with causal updates on frozen forecasts. The three V6.5 variants use one shared timed pass.
+\end{minipage}
+\end{table*}

@@ -1,0 +1,98 @@
+% Requires \usepackage{amsmath,booktabs,graphicx,multirow} and \usepackage[table]{xcolor}.
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{0.88}
+\caption{Track C real-world industrial warehouse forecasting across three granularities ($\text{15min}, H{=}96$; $\text{1h}, H{=}24/72$; $\text{1d}, H{=}7$) and two frozen covariate-aware TSFM backbones (TimesFM~3.0 and Chronos-2) on strictly post-cutoff targets (2026-09-01--2026-11-20). All metrics are evaluated in original physical item counts by target calendar date.}
+\label{tab:trackc}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\multirow{2}{*}{Setting} & \multirow{2}{*}{Method} & \multicolumn{2}{c}{Normal (09.01--10.14)} & \multicolumn{2}{c}{Promo-Peak (10.15--11.13)} & \multicolumn{2}{c}{Post-Promo (11.14--11.20)\textsuperscript{$\dagger$}} & \multicolumn{2}{c}{Overall (09.01--11.20)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+ & & WAPE (\%) $\downarrow$ & Asym. Cost $\downarrow$ & WAPE (\%) $\downarrow$ & Asym. Cost $\downarrow$ & WAPE (\%) $\downarrow$ & Asym. Cost $\downarrow$ & WAPE (\%) $\downarrow$ & Asym. Cost $\downarrow$ \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{Backbone A: TimesFM 3.0} \textnormal{(frozen, native past/future promo covariates; public release 2026-08-31)}} \\
+\midrule
+ & Base & \textbf{41.52} & \textbf{0.5882} & \textbf{37.31} & 0.5103 & \underline{27.84} & \textbf{0.3305} & \textbf{38.40} & \textbf{0.5301} \\
+ & Offline Ridge & 44.62 & 0.6024 & 38.12 & \underline{0.5069} & 30.64 & 0.3454 & 40.27 & 0.5351 \\
+ & EMA & \underline{42.61} & \underline{0.5948} & \underline{37.33} & \textbf{0.5059} & \textbf{27.60} & \underline{0.3315} & \underline{38.84} & \underline{0.5306} \\
+ & Online Ridge (Raw) & 53.75 & 0.6854 & 41.42 & 0.5357 & 42.24 & 0.4433 & 46.49 & 0.5905 \\
+ & RLS-FF & 73.68 & 0.9072 & 42.42 & 0.5519 & 48.47 & 0.5126 & 55.55 & 0.6940 \\
+ & V6.5 Delta-Fixed & 53.75 & 0.6854 & 41.42 & 0.5357 & 42.24 & 0.4433 & 46.49 & 0.5905 \\
+\rowcolor{blue!6}\cellcolor{white} & \textbf{Shared V6.5 (Ours)} & 49.63 & 0.6471 & 41.29 & 0.5313 & 38.79 & 0.4116 & 44.52 & 0.5705 \\
+\multirow{-8}{*}{\shortstack[l]{15min\\($H=96$)}} & \textit{V6.5 w/o RegimeGuard (Abl.)} & 50.48 & 0.6538 & 39.21 & 0.5131 & 37.23 & 0.3987 & 43.67 & 0.5629 \\
+\midrule
+ & Base & \textbf{37.96} & \textbf{0.5409} & \underline{34.54} & 0.4797 & \underline{20.70} & \textbf{0.2412} & \textbf{35.02} & \underline{0.4889} \\
+ & Offline Ridge & 39.77 & \underline{0.5456} & 34.85 & \underline{0.4752} & 23.46 & 0.2589 & 36.10 & 0.4896 \\
+ & EMA & \underline{39.14} & 0.5490 & \textbf{34.43} & \textbf{0.4731} & \textbf{20.44} & \underline{0.2420} & \underline{35.42} & \textbf{0.4888} \\
+ & Online Ridge (Raw) & 50.99 & 0.6497 & 39.08 & 0.5101 & 40.88 & 0.4172 & 44.05 & 0.5608 \\
+ & RLS-FF & 76.01 & 0.9148 & 39.44 & 0.5198 & 50.03 & 0.5138 & 55.04 & 0.6803 \\
+ & V6.5 Delta-Fixed & 50.82 & 0.6480 & 39.05 & 0.5099 & 40.65 & 0.4150 & 43.95 & 0.5599 \\
+\rowcolor{blue!6}\cellcolor{white} & \textbf{Shared V6.5 (Ours)} & 46.90 & 0.6104 & 38.67 & 0.5045 & 37.00 & 0.3801 & 41.91 & 0.5394 \\
+\multirow{-8}{*}{\shortstack[l]{1h\\($H=24$)}} & \textit{V6.5 w/o RegimeGuard (Abl.)} & 47.37 & 0.6151 & 36.78 & 0.4842 & 37.14 & 0.3816 & 41.12 & 0.5308 \\
+\midrule
+ & Base & \textbf{38.60} & \underline{0.5560} & \underline{38.66} & 0.5482 & \textbf{34.72} & \textbf{0.3701} & \textbf{38.41} & \underline{0.5413} \\
+ & Offline Ridge & \underline{40.09} & \textbf{0.5540} & \textbf{38.41} & \textbf{0.5352} & \underline{37.61} & \underline{0.3978} & \underline{39.05} & \textbf{0.5351} \\
+ & EMA & \textbf{38.60} & \underline{0.5560} & \underline{38.66} & 0.5482 & \textbf{34.72} & \textbf{0.3701} & \textbf{38.41} & \underline{0.5413} \\
+ & Online Ridge (Raw) & 50.70 & 0.6540 & 42.28 & 0.5654 & 70.47 & 0.7074 & 47.32 & 0.6096 \\
+ & RLS-FF & 82.45 & 1.0104 & 42.24 & 0.5674 & 100.76 & 1.0932 & 61.98 & 0.7781 \\
+ & V6.5 Delta-Fixed & 49.38 & 0.6411 & 42.03 & 0.5621 & 67.34 & 0.6765 & 46.47 & 0.6008 \\
+\rowcolor{blue!6}\cellcolor{white} & \textbf{Shared V6.5 (Ours)} & 41.99 & 0.5723 & 40.94 & \underline{0.5455} & 47.74 & 0.4855 & 41.75 & 0.5530 \\
+\multirow{-8}{*}{\shortstack[l]{1h\\($H=72$)}} & \textit{V6.5 w/o RegimeGuard (Abl.)} & 43.17 & 0.5849 & 39.05 & 0.5335 & 47.54 & 0.4864 & 41.22 & 0.5518 \\
+\midrule
+ & Base & \textbf{35.10} & 0.5046 & 28.38 & 0.3999 & \textbf{8.15} & \textbf{0.0876} & \textbf{30.49} & 0.4328 \\
+ & Offline Ridge & 35.62 & \textbf{0.4817} & 28.17 & \underline{0.3812} & 17.47 & 0.1747 & 30.89 & \textbf{0.4160} \\
+ & EMA & \underline{35.59} & \underline{0.4983} & 28.32 & 0.3908 & 14.83 & 0.1493 & \underline{30.88} & 0.4273 \\
+ & Online Ridge (Raw) & 44.95 & 0.5841 & 29.70 & 0.4040 & 21.61 & 0.2177 & 35.74 & 0.4723 \\
+ & RLS-FF & 38.45 & 0.5231 & \underline{28.14} & 0.3876 & 22.84 & 0.2290 & 32.23 & 0.4384 \\
+ & V6.5 Delta-Fixed & 41.49 & 0.5484 & 28.56 & 0.3840 & 18.62 & 0.1878 & 33.58 & 0.4455 \\
+\rowcolor{blue!6}\cellcolor{white} & \textbf{Shared V6.5 (Ours)} & 36.74 & 0.5061 & \textbf{28.10} & \textbf{0.3720} & \underline{14.20} & \underline{0.1436} & 31.21 & \underline{0.4199} \\
+\multirow{-8}{*}{\shortstack[l]{1d\\($H=7$)}} & \textit{V6.5 w/o RegimeGuard (Abl.)} & 38.62 & 0.5212 & 28.96 & 0.3898 & 19.75 & 0.1975 & 32.65 & 0.4378 \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{Backbone B: Chronos-2} \textnormal{(frozen, native past/future promo covariates; public release 2025-10-20)}} \\
+\midrule
+ & Base & \textbf{42.25} & \textbf{0.5888} & \textbf{46.21} & \textbf{0.5805} & \textbf{27.56} & \textbf{0.3399} & \textbf{43.36} & \textbf{0.5680} \\
+ & Offline Ridge & 58.61 & 0.8097 & \underline{47.22} & 0.6131 & 41.86 & 0.4695 & 51.50 & 0.6836 \\
+ & EMA & \textbf{42.25} & \textbf{0.5888} & \textbf{46.21} & \textbf{0.5805} & \textbf{27.56} & \textbf{0.3399} & \textbf{43.36} & \textbf{0.5680} \\
+ & Online Ridge (Raw) & 55.99 & 0.7158 & 48.02 & 0.6068 & 34.79 & 0.3936 & 50.39 & 0.6371 \\
+ & RLS-FF & 79.28 & 0.9780 & 57.10 & 0.7123 & 63.47 & 0.6651 & 66.55 & 0.8174 \\
+ & V6.5 Delta-Fixed & 55.99 & 0.7158 & 48.02 & 0.6068 & 34.79 & 0.3936 & 50.39 & 0.6371 \\
+\rowcolor{blue!6}\cellcolor{white} & \textbf{Shared V6.5 (Ours)} & \underline{54.76} & \underline{0.7047} & 48.03 & \underline{0.6048} & \underline{34.18} & \underline{0.3891} & \underline{49.86} & \underline{0.6312} \\
+\multirow{-8}{*}{\shortstack[l]{15min\\($H=96$)}} & \textit{V6.5 w/o RegimeGuard (Abl.)} & 55.59 & 0.7148 & 46.52 & 0.5869 & 37.93 & 0.4231 & 49.65 & 0.6282 \\
+\midrule
+ & Base & \textbf{38.21} & \textbf{0.5372} & \textbf{34.46} & \textbf{0.4646} & \textbf{19.95} & \textbf{0.2374} & \textbf{35.03} & \textbf{0.4792} \\
+ & Offline Ridge & \underline{44.31} & 0.6037 & \underline{35.74} & \underline{0.4767} & \underline{24.94} & \underline{0.2815} & \underline{38.52} & \underline{0.5156} \\
+ & EMA & \textbf{38.21} & \textbf{0.5372} & \textbf{34.46} & \textbf{0.4646} & \textbf{19.95} & \textbf{0.2374} & \textbf{35.03} & \textbf{0.4792} \\
+ & Online Ridge (Raw) & 46.23 & 0.6051 & 38.47 & 0.4960 & 33.35 & 0.3477 & 41.29 & 0.5307 \\
+ & RLS-FF & 85.12 & 1.0528 & 50.56 & 0.6652 & 60.51 & 0.6172 & 65.29 & 0.8199 \\
+ & V6.5 Delta-Fixed & 46.23 & 0.6051 & 38.47 & 0.4960 & 33.35 & 0.3477 & 41.29 & 0.5307 \\
+\rowcolor{blue!6}\cellcolor{white} & \textbf{Shared V6.5 (Ours)} & 44.77 & \underline{0.5914} & 38.40 & 0.4945 & 32.26 & 0.3376 & 40.59 & 0.5236 \\
+\multirow{-8}{*}{\shortstack[l]{1h\\($H=24$)}} & \textit{V6.5 w/o RegimeGuard (Abl.)} & 46.59 & 0.6168 & 37.78 & 0.4901 & 35.36 & 0.3703 & 41.21 & 0.5338 \\
+\midrule
+ & Base & \textbf{38.67} & \textbf{0.5485} & \textbf{41.76} & \underline{0.5667} & \textbf{40.10} & \underline{0.4278} & \textbf{40.40} & \textbf{0.5514} \\
+ & Offline Ridge & 47.15 & 0.6499 & \underline{41.80} & \textbf{0.5666} & \underline{40.11} & \textbf{0.4265} & \underline{43.89} & 0.5927 \\
+ & EMA & \textbf{38.67} & \textbf{0.5485} & \textbf{41.76} & \underline{0.5667} & \textbf{40.10} & \underline{0.4278} & \textbf{40.40} & \textbf{0.5514} \\
+ & Online Ridge (Raw) & 47.51 & 0.6227 & 45.00 & 0.5907 & 67.62 & 0.6828 & 47.31 & 0.6090 \\
+ & RLS-FF & 85.84 & 1.0872 & 54.38 & 0.7135 & 97.55 & 0.9870 & 69.67 & 0.8816 \\
+ & V6.5 Delta-Fixed & 47.51 & 0.6227 & 45.00 & 0.5907 & 67.62 & 0.6828 & 47.31 & 0.6090 \\
+\rowcolor{blue!6}\cellcolor{white} & \textbf{Shared V6.5 (Ours)} & \underline{43.85} & \underline{0.5891} & 44.77 & 0.5837 & 58.94 & 0.5985 & 45.20 & \underline{0.5867} \\
+\multirow{-8}{*}{\shortstack[l]{1h\\($H=72$)}} & \textit{V6.5 w/o RegimeGuard (Abl.)} & 48.55 & 0.6565 & 43.24 & 0.5745 & 55.83 & 0.5697 & 46.12 & 0.6077 \\
+\midrule
+ & Base & \textbf{35.86} & \underline{0.5047} & \textbf{25.06} & 0.3444 & \textbf{5.89} & \textbf{0.0684} & \textbf{28.89} & \underline{0.4016} \\
+ & Offline Ridge & \underline{37.36} & \textbf{0.5021} & \underline{25.37} & \textbf{0.3365} & 11.43 & 0.1179 & \underline{29.87} & \textbf{0.3977} \\
+ & EMA & \textbf{35.86} & \underline{0.5047} & \textbf{25.06} & 0.3444 & \textbf{5.89} & \textbf{0.0684} & \textbf{28.89} & \underline{0.4016} \\
+ & Online Ridge (Raw) & 48.79 & 0.6254 & 27.29 & 0.3612 & 11.94 & 0.1296 & 35.67 & 0.4628 \\
+ & RLS-FF & 51.15 & 0.6509 & 28.17 & 0.3629 & 14.19 & 0.1783 & 37.21 & 0.4759 \\
+ & V6.5 Delta-Fixed & 44.75 & 0.5853 & 26.44 & 0.3492 & 10.43 & 0.1140 & 33.48 & 0.4390 \\
+\rowcolor{blue!6}\cellcolor{white} & \textbf{Shared V6.5 (Ours)} & 39.49 & 0.5356 & 25.94 & \underline{0.3409} & \underline{8.85} & \underline{0.0968} & 30.98 & 0.4133 \\
+\multirow{-8}{*}{\shortstack[l]{1d\\($H=7$)}} & \textit{V6.5 w/o RegimeGuard (Abl.)} & 40.36 & 0.5425 & 25.97 & 0.3473 & 9.76 & 0.1056 & 31.39 & 0.4200 \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+Metrics are aggregated over all target points $t_{\text{target}} = t_0 + h$ falling in each local calendar-date slice (Asia/Shanghai) in physical item counts, without post-hoc clipping (raw physical forecasts; $\max(\hat{y}, 0)$ sensitivity is reported in the audit). $\text{WAPE} = \sum |y - \hat{y}| / \sum |y| \times 100\%$; $\text{Asym.\ Cost} = \sum (c_{\text{over}}\max(\hat{y}-y, 0) + c_{\text{under}}\max(y-\hat{y}, 0)) / \sum |y|$ using the official protocol weights $(c_{\text{over}}, c_{\text{under}}) = (1.0, 1.5)$. For \texttt{1d ($H=7$)}, 2026-11-20 is unclosed (\texttt{observed=false}), so complete test targets span 2026-09-01--2026-11-19 ($N_{\text{Post-Promo}}=21$); sub-daily granularities span through 2026-11-20 22:00 (\texttt{1h}) and 23:30 (\texttt{15min}). \textbf{Bold} and \underline{underlined} entries denote the best and second-best distinct values among the seven main methods within each (Backbone, Setting) block; ties share the same styling, and \textit{V6.5 w/o RegimeGuard (Abl.)} is shown as a supplementary ablation row excluded from main-method ranking. On 5/8 tasks (all Chronos-2 settings and TimesFM \texttt{1h, $H=72$}), P-segment selection sets EMA damping to $0$, making EMA identical to Base. \textsuperscript{$\dagger$}In Post-Promo, \textbf{Shared V6.5 (Ours)} reduces mean upward overshoot relative to \texttt{Online Ridge (Raw)} by 3.7\%--34.8\% (8/8 tasks), relative to \texttt{V6.5 Delta-Fixed} by 3.7\%--30.9\% (8/8 tasks), and relative to \texttt{RLS-FF} by 20.6\%--57.0\% on 7/8 tasks (on Chronos-2 \texttt{1d, $H=7$}, RLS-FF swings into severe under-prediction while Ours lowers Post-Promo WAPE by $5.34$\,pp and Asym.\ Cost by $0.0815$). Dynamic risk budget constraints hold strictly at every test origin ($\max_t R_t / B \in [0.0378, 0.9243] < 1$).
+\end{minipage}
+\end{table*}

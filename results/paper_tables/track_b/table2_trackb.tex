@@ -1,0 +1,39 @@
+% Requires \usepackage{booktabs,graphicx}
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Track B results on six public benchmarks with frozen backbones. Each benchmark and Avg. cell reports MSE / MAE.}
+\label{tab:trackb}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule
+Method & ETTh1 & ETTh2 & ETTm1 & ETTm2 & Weather & Electricity & Avg. & Rel. Improv. & \shortstack{WinRate\\vs. Base} & \shortstack{WinRate\\vs. Offline Ridge} & NTR & DM Sig. \\
+\midrule
+\multicolumn{13}{@{}l}{\textbf{TimesFM 3.0}} \\
+Base & 0.42557 / \underline{0.40827} & \textbf{0.35586} / \textbf{0.37745} & 0.38300 / 0.36537 & 0.29519 / 0.31504 & 0.30436 / \underline{0.27647} & 0.15682 / \textbf{0.24251} & 0.32013 / \textbf{0.33085} & +0.00\% & 0.0\% (0/24) & 16.7\% (4/24) & 0.0\% (0/24) & 0/24 \\
+Offline Ridge & 0.43088\textsuperscript{**} / 0.41791 & 0.35932 / 0.39064 & 0.36968\textsuperscript{**} / 0.36820 & 0.28167\textsuperscript{**} / 0.31621 & 0.23878\textsuperscript{**} / 0.28497 & \textbf{0.15404}\textsuperscript{**} / 0.24492 & 0.30573 / 0.33714 & +4.17\% & \textbf{83.3\% (20/24)} & 0.0\% (0/24) & \textbf{16.7\% (4/24)} & \textbf{16/24} \\
+EMA & 0.42540 / \textbf{0.40815} & 0.37645 / \underline{0.38663} & 0.38451 / 0.36665 & 0.29580 / 0.31551 & 0.30436 / \underline{0.27647} & 0.15690 / \underline{0.24263} & 0.32391 / 0.33267 & -1.04\% & 8.3\% (2/24) & 4.2\% (1/24) & \underline{33.3\% (8/24)} & 0/24 \\
+Online Ridge Raw & 0.44497 / 0.43266 & 0.40280 / 0.40725 & 0.37086\textsuperscript{**} / 0.36853 & 0.28805\textsuperscript{**} / 0.31791 & 0.23570\textsuperscript{**} / 0.28125 & 0.16470 / 0.25372 & 0.31784 / 0.34355 & +0.45\% & \underline{54.2\% (13/24)} & 29.2\% (7/24) & 45.8\% (11/24) & 9/24 \\
+RLS-FF & 0.46906 / 0.46554 & 0.59224 / 0.48470 & 0.36820 / 0.39675 & 0.32865 / 0.34854 & 0.24357\textsuperscript{**} / 0.28094 & 0.20702 / 0.28444 & 0.36812 / 0.37682 & -15.61\% & 37.5\% (9/24) & 20.8\% (5/24) & 62.5\% (15/24) & 4/24 \\
+V6.5 Delta-Fixed & 0.42472\textsuperscript{**} / 0.41683 & 0.35796 / 0.38982 & \underline{0.36640}\textsuperscript{**} / \textbf{0.36469} & \textbf{0.27662}\textsuperscript{**} / \textbf{0.31224} & \underline{0.23540}\textsuperscript{**} / 0.28265 & 0.15476\textsuperscript{**} / 0.24463 & \underline{0.30264} / 0.33514 & \underline{+4.84\%} & \textbf{83.3\% (20/24)} & \textbf{75.0\% (18/24)} & \textbf{16.7\% (4/24)} & \underline{15/24} \\
+Shared V6 & \underline{0.42455} / 0.40856 & 0.37456 / 0.39030 & 0.38167 / 0.36567 & 0.29535 / 0.31574 & 0.26066\textsuperscript{**} / \textbf{0.26786} & 0.15959 / 0.24486 & 0.31606 / \underline{0.33217} & +1.12\% & 50.0\% (12/24) & 4.2\% (1/24) & 50.0\% (12/24) & 4/24 \\
+Shared V6.5 (Ours) & \textbf{0.42377}\textsuperscript{*} / 0.41623 & \underline{0.35782} / 0.38825 & \textbf{0.36637}\textsuperscript{**} / \underline{0.36487} & \underline{0.27761}\textsuperscript{**} / \underline{0.31254} & \textbf{0.23438}\textsuperscript{**} / 0.28044 & \underline{0.15464}\textsuperscript{**} / 0.24443 & \textbf{0.30243} / 0.33446 & \textbf{+4.91\%} & \textbf{83.3\% (20/24)} & \underline{66.7\% (16/24)} & \textbf{16.7\% (4/24)} & \underline{15/24} \\
+\midrule
+\multicolumn{13}{@{}l}{\textbf{Chronos-2}} \\
+Base & 0.41819 / \underline{0.41227} & 0.35166 / \textbf{0.37734} & 0.38731 / 0.37219 & 0.28021 / \textbf{0.31059} & 0.25773 / \textbf{0.25211} & 0.16264 / \textbf{0.24394} & 0.30962 / \textbf{0.32807} & +0.00\% & 0.0\% (0/24) & 12.5\% (3/24) & 0.0\% (0/24) & 0/24 \\
+Offline Ridge & 0.42273 / 0.42804 & 0.35334 / 0.38740 & 0.36579\textsuperscript{**} / 0.37067 & 0.26957\textsuperscript{**} / 0.31175 & 0.22920\textsuperscript{**} / 0.27071 & 0.15853\textsuperscript{**} / 0.24903 & 0.29986 / 0.33627 & +3.51\% & 87.5\% (21/24) & 0.0\% (0/24) & 12.5\% (3/24) & 14/24 \\
+EMA & 0.41819 / \underline{0.41227} & 0.36461 / 0.38314 & 0.38984 / 0.37428 & 0.28059 / \underline{0.31102} & 0.25773 / \textbf{0.25211} & 0.16264 / \textbf{0.24394} & 0.31227 / \underline{0.32946} & -0.73\% & 0.0\% (0/24) & 8.3\% (2/24) & 25.0\% (6/24) & 0/24 \\
+Online Ridge Raw & 0.43524 / 0.43016 & 0.38855 / 0.40620 & 0.36312\textsuperscript{**} / 0.36995 & 0.27368\textsuperscript{*} / 0.31582 & 0.22902\textsuperscript{**} / 0.26884 & 0.16768 / 0.25457 & 0.30955 / 0.34092 & +0.52\% & 58.3\% (14/24) & 20.8\% (5/24) & 41.7\% (10/24) & 9/24 \\
+RLS-FF & 0.47252 / 0.46907 & 0.56761 / 0.47592 & 0.36469\textsuperscript{**} / 0.39392 & 0.32016 / 0.34611 & 0.23979\textsuperscript{**} / 0.27452 & 0.21010 / 0.28553 & 0.36248 / 0.37418 & -16.53\% & 33.3\% (8/24) & 8.3\% (2/24) & 66.7\% (16/24) & 4/24 \\
+V6.5 Delta-Fixed & 0.41715\textsuperscript{**} / 0.42060 & \textbf{0.34557}\textsuperscript{*} / 0.38222 & \underline{0.36038}\textsuperscript{**} / \underline{0.36848} & \underline{0.26494}\textsuperscript{**} / 0.31135 & \underline{0.22798}\textsuperscript{**} / 0.27061 & \underline{0.15779}\textsuperscript{**} / 0.24525 & \underline{0.29563} / 0.33309 & \underline{+4.67\%} & \textbf{95.8\% (23/24)} & \textbf{83.3\% (20/24)} & \textbf{4.2\% (1/24)} & \textbf{21/24} \\
+Shared V6 & \underline{0.41676} / \textbf{0.41159} & 0.35718 / \underline{0.38221} & 0.38392\textsuperscript{**} / 0.37152 & 0.27982\textsuperscript{**} / 0.31131 & 0.25009\textsuperscript{**} / \underline{0.25900} & 0.16441 / 0.24616 & 0.30870 / 0.33030 & +0.43\% & 62.5\% (15/24) & 8.3\% (2/24) & 37.5\% (9/24) & 7/24 \\
+Shared V6.5 (Ours) & \textbf{0.41507}\textsuperscript{**} / 0.41883 & \underline{0.34698} / 0.38319 & \textbf{0.36016}\textsuperscript{**} / \textbf{0.36795} & \textbf{0.26487}\textsuperscript{**} / 0.31140 & \textbf{0.22766}\textsuperscript{**} / 0.26858 & \textbf{0.15757}\textsuperscript{**} / \underline{0.24508} & \textbf{0.29539} / 0.33251 & \textbf{+4.73\%} & \underline{91.7\% (22/24)} & \underline{75.0\% (18/24)} & \underline{8.3\% (2/24)} & \underline{18/24} \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+MSE and MAE are arithmetic means over complete test origins, then over H within each dataset. Avg. gives all six datasets equal weight. Rel. Improv. is the mean of the per-(dataset, H) MSE reductions relative to Base. Win rates use strict MSE comparisons. NTR is the strict loss rate against Base. Ties remain in the denominator. Best and second-best distinct values are styled within each backbone and metric. Self-comparisons are excluded from rate rankings. TBD indicates incomplete evidence. DM uses paired origin MSE losses, Newey-West (Bartlett, lag H-1), the HLN correction, and two-sided Student t p-values. Positive differences favor the method. Asterisks beside a dataset MSE show at least one improving horizon with $p<0.05$ (\textsuperscript{*}) or $p<0.01$ (\textsuperscript{**}). They summarize individual tests without multiplicity adjustment. DM Sig. counts improving configurations with $p<0.05$.
+\end{minipage}
+\end{table*}

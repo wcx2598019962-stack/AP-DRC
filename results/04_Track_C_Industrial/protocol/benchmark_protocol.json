@@ -1,0 +1,1155 @@
+{
+  "benchmark_name": "Industrial Three-Granularity Warehouse Benchmark (Unified Ex-Ante v2.1)",
+  "target_col": "y_qty_total",
+  "num_variates_V": 1,
+  "observed_col": "observed",
+  "available_at_col": "available_at",
+  "regime_col_for_v65_guard": "regime_promo",
+  "regime_col_tier1_ablation": "regime_promo_tier1",
+  "audit_only_columns_never_input": [
+    "promo_event_name",
+    "promo_phase_name",
+    "promo_source_note",
+    "schedule_public_at",
+    "cny_date"
+  ],
+  "seam_closure_20261111": {
+    "date": "2026-11-11",
+    "raw_daily_total": 51298,
+    "expected_15min_2345": 1701,
+    "expected_1h_2300": 6378,
+    "available_at": "2026-11-12 00:00:00+08:00",
+    "prev_batch_last_event_at": "2026-11-11 23:58:28+08:00",
+    "next_batch_first_event_at": "2026-11-12 00:00:09+08:00",
+    "gap_seconds": 101,
+    "note": "Closed by verified cross-midnight continuity between ORDER_2(1).xls and UdfReport.xlsx; exact arithmetic conservation verified across 15min -> 1h -> 1d."
+  },
+  "v1_compatibility_guard": {
+    "V": 1,
+    "note": "Shared V6.5 block maturity, offline anchor, cluster-shrinkage covariance, and two-level delta shrinkage all operate natively at V=1. In v65/features.py, cross-variate features degenerate to constant 0 at V=1; feature standardization MUST guard zero-variance features (std < 1e-8 -> std = 1.0, centered value = 0.0) so no NaN/Inf is produced.",
+    "recommended_guard_code": "std = np.where(std < 1e-8, 1.0, std)"
+  },
+  "unannounced_shock_protocol_issue3": {
+    "policy": "RETAIN_IN_TARGET_DO_NOT_CLIP_OR_DELETE",
+    "confirmed_shock_days": [
+      {
+        "date": "2026-09-16",
+        "daily_qty": 23262,
+        "peak_15min_ts": "2026-09-16 13:45:00+08:00",
+        "peak_15min_qty": 9725,
+        "confirmed_nature": "真实突发业务单（工作日白天集中批量单，非平台大促）"
+      },
+      {
+        "date": "2026-09-18",
+        "daily_qty": 33155,
+        "peak_15min_ts": "2026-09-18 11:45:00+08:00",
+        "peak_15min_qty": 10347,
+        "confirmed_nature": "真实突发业务单（工作日白天集中批量单，非平台大促）"
+      },
+      {
+        "date": "2026-09-21",
+        "daily_qty": 54230,
+        "peak_15min_ts": "2026-09-21 13:00:00+08:00",
+        "peak_15min_qty": 33127,
+        "confirmed_nature": "真实突发业务单（全表历史第一单15分钟峰值，非平台大促）"
+      }
+    ],
+    "primary_metrics": {
+      "WAPE": "sum(|y - y_hat|) / sum(|y|)",
+      "Asymmetric_Scheduling_Cost": "sum(c_under * max(y - y_hat, 0) + c_over * max(y_hat - y, 0)) / sum(|y|)",
+      "default_cost_weights": {
+        "c_over_overstaffing": 1.0,
+        "c_under_backlog": 1.5,
+        "post_promo_overstaffing_emphasis": "Report both symmetric WAPE, standard asymmetric cost (c_under=1.5, c_over=1.0), and over-prediction/overstaffing cost component separately so post-promo upward poisoning is explicitly quantified."
+      }
+    },
+    "appendix_e_sensitivity_slice": {
+      "description": "Report both Full Test and Excl-Unannounced-Shocks Test (excluding target timestamps on 2026-09-16, 2026-09-18, 2026-09-21). NEVER pass shock dates as model covariates.",
+      "exclude_dates": [
+        "2026-09-16",
+        "2026-09-18",
+        "2026-09-21"
+      ]
+    }
+  },
+  "splits": {
+    "active_on_disk_split": "split_extended_20261120",
+    "split_extended_20261120": {
+      "description": "Primary Track C split aligned with the paper outline and official Tmall Double 11 schedule (Test 2026-09-01 ~ 2026-11-20, 100% Post-Cutoff). 2026-11-11 seam is closed by verified cross-midnight continuity; only the trailing unclosed bucket on 2026-11-20 remains observed=false.",
+      "status": "ACTIVE_PRIMARY",
+      "boundaries": {
+        "F": [
+          "2024-01-01",
+          "2025-07-31"
+        ],
+        "C": [
+          "2025-08-01",
+          "2025-12-31"
+        ],
+        "P": [
+          "2026-01-01",
+          "2026-08-31"
+        ],
+        "Test": [
+          "2026-09-01",
+          "2026-11-20"
+        ]
+      },
+      "eval_target_date_slices": {
+        "Test_PostCutoff_Full": [
+          "2026-09-01",
+          "2026-11-20"
+        ],
+        "Normal": [
+          "2026-09-01",
+          "2026-10-14"
+        ],
+        "Normal_ExclShocks": {
+          "range": [
+            "2026-09-01",
+            "2026-10-14"
+          ],
+          "exclude_dates": [
+            "2026-09-16",
+            "2026-09-18",
+            "2026-09-21"
+          ]
+        },
+        "Promo_Peak": [
+          "2026-10-15",
+          "2026-11-13"
+        ],
+        "Promo_Official_Sale": [
+          "2026-10-20",
+          "2026-11-13"
+        ],
+        "Post_Promo": [
+          "2026-11-14",
+          "2026-11-20"
+        ]
+      }
+    },
+    "split_current_20261110": {
+      "description": "Historical experiment split ending on 2026-11-11, retained for backward-compatible reproducibility.",
+      "boundaries": {
+        "F": [
+          "2024-01-01",
+          "2025-07-31"
+        ],
+        "C": [
+          "2025-08-01",
+          "2025-12-31"
+        ],
+        "P": [
+          "2026-01-01",
+          "2026-05-31"
+        ],
+        "Test": [
+          "2026-06-01",
+          "2026-11-11"
+        ]
+      },
+      "eval_target_date_slices": {
+        "Test_Full": [
+          "2026-06-01",
+          "2026-11-11"
+        ],
+        "Test_PostCutoff_Only": [
+          "2026-09-01",
+          "2026-11-11"
+        ],
+        "Test_618_Peak": [
+          "2026-06-01",
+          "2026-06-21"
+        ],
+        "Test_618_PostPromo_14d": [
+          "2026-06-22",
+          "2026-07-05"
+        ],
+        "Test_Normal_PreD11": [
+          "2026-07-06",
+          "2026-10-14"
+        ],
+        "Test_Normal_PostCutoff": [
+          "2026-09-01",
+          "2026-10-14"
+        ],
+        "Test_Normal_PostCutoff_ExclShocks": {
+          "range": [
+            "2026-09-01",
+            "2026-10-14"
+          ],
+          "exclude_dates": [
+            "2026-09-16",
+            "2026-09-18",
+            "2026-09-21"
+          ]
+        },
+        "Test_D11_Preheat_Peak": [
+          "2026-10-15",
+          "2026-11-11"
+        ]
+      }
+    }
+  },
+  "causal_schedule_availability_rule": {
+    "rule": "For any forecast origin t predicting target step t+h, platform promotion covariates at t+h are strictly available iff t >= schedule_public_at(campaign(t+h)).",
+    "audit_result": "All 17 campaigns satisfy lead_days >= 6.33d (16/17 >= 7.0d; zero masking violations for 15min H=96 and 1h H=24/72). Only 2025_88 (lead 6.33d, inside segment C) affects 1 origin at 1d H=7 and 15 origins at 1h H=168; for 1d H=14, 11 campaigns have lead < 14d (41 origins). Always invoke eval_protocol.apply_causal_schedule_mask() uniformly across all granularities and horizons to guarantee strict zero leakage."
+  },
+  "granularities": {
+    "1d": {
+      "raw_file": "<INDUSTRIAL_DATA_ROOT>/raw/warehouse_1d.parquet",
+      "raw_sha256": "f786a3acb04072f95ac5bd917199d34bb75cff1722dd75bce9ea9256aa43ce3c",
+      "output_file": "<INDUSTRIAL_DATA_ROOT>/processed/warehouse_1d_unified.parquet",
+      "output_sha256": "b069918656d742982ee68c5513809aa6d78ca9e73f9a1ce6ac3d02773e85b861",
+      "rows": 1055,
+      "observed_rows": 1054,
+      "missing_rows": 1,
+      "first_observed_ts": "2024-01-01 00:00:00+08:00",
+      "last_observed_ts": "2026-11-19 00:00:00+08:00",
+      "n_total_columns": 40,
+      "n_model_covariates": 29,
+      "model_covariates": [
+        "dow",
+        "is_weekend",
+        "is_statutory_holiday",
+        "dow_1",
+        "dow_2",
+        "dow_3",
+        "dow_4",
+        "dow_5",
+        "dow_6",
+        "dow_7",
+        "month_sin",
+        "month_cos",
+        "day_of_month_pos",
+        "cny_window",
+        "cny_rel_pos",
+        "cny_pre",
+        "cny_low",
+        "cny_recovery",
+        "is_platform_promo",
+        "is_promo_preheat",
+        "is_promo_official_sale",
+        "is_promo_wave_open",
+        "promo_rel_pos",
+        "promo_type_nianhuo",
+        "promo_type_38",
+        "promo_type_618",
+        "promo_type_88",
+        "promo_type_double11",
+        "promo_type_double12"
+      ],
+      "horizon_specs": [
+        {
+          "H": 7,
+          "block_size": 1,
+          "role": "primary",
+          "desc": "未来1周（7块×1步=每天成熟一块），大纲Table 3主设与周排班对齐"
+        },
+        {
+          "H": 14,
+          "block_size": 2,
+          "role": "secondary",
+          "desc": "未来2周（7块×2步或2块×7步），双周产能规划对照；切忌在1d上硬套H=96"
+        }
+      ],
+      "split_current_20261110_stats": {
+        "F": {
+          "start_date": "2024-01-01",
+          "end_date": "2025-07-31",
+          "first_ts": "2024-01-01 00:00:00+08:00",
+          "last_ts": "2025-07-31 00:00:00+08:00",
+          "total_rows": 578,
+          "observed_rows": 578,
+          "regime_1_obs_rows": 138,
+          "regime_0_obs_rows": 440,
+          "regime_1_ratio": 0.2388,
+          "horizons": {
+            "H7": {
+              "H": 7,
+              "n_blocks": 7,
+              "block_size": 1,
+              "full_mature_origins_in_segment": 572,
+              "valid_eval_origins_in_segment": 578,
+              "regime_1_full_mature_origins": 138,
+              "regime_0_full_mature_origins": 434
+            },
+            "H14": {
+              "H": 14,
+              "n_blocks": 7,
+              "block_size": 2,
+              "full_mature_origins_in_segment": 565,
+              "valid_eval_origins_in_segment": 578,
+              "regime_1_full_mature_origins": 138,
+              "regime_0_full_mature_origins": 427
+            }
+          }
+        },
+        "C": {
+          "start_date": "2025-08-01",
+          "end_date": "2025-12-31",
+          "first_ts": "2025-08-01 00:00:00+08:00",
+          "last_ts": "2025-12-31 00:00:00+08:00",
+          "total_rows": 153,
+          "observed_rows": 153,
+          "regime_1_obs_rows": 36,
+          "regime_0_obs_rows": 117,
+          "regime_1_ratio": 0.2353,
+          "horizons": {
+            "H7": {
+              "H": 7,
+              "n_blocks": 7,
+              "block_size": 1,
+              "full_mature_origins_in_segment": 147,
+              "valid_eval_origins_in_segment": 153,
+              "regime_1_full_mature_origins": 36,
+              "regime_0_full_mature_origins": 111
+            },
+            "H14": {
+              "H": 14,
+              "n_blocks": 7,
+              "block_size": 2,
+              "full_mature_origins_in_segment": 140,
+              "valid_eval_origins_in_segment": 153,
+              "regime_1_full_mature_origins": 36,
+              "regime_0_full_mature_origins": 104
+            }
+          }
+        },
+        "P": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-05-31",
+          "first_ts": "2026-01-01 00:00:00+08:00",
+          "last_ts": "2026-05-31 00:00:00+08:00",
+          "total_rows": 151,
+          "observed_rows": 151,
+          "regime_1_obs_rows": 64,
+          "regime_0_obs_rows": 87,
+          "regime_1_ratio": 0.4238,
+          "horizons": {
+            "H7": {
+              "H": 7,
+              "n_blocks": 7,
+              "block_size": 1,
+              "full_mature_origins_in_segment": 145,
+              "valid_eval_origins_in_segment": 151,
+              "regime_1_full_mature_origins": 58,
+              "regime_0_full_mature_origins": 87
+            },
+            "H14": {
+              "H": 14,
+              "n_blocks": 7,
+              "block_size": 2,
+              "full_mature_origins_in_segment": 138,
+              "valid_eval_origins_in_segment": 151,
+              "regime_1_full_mature_origins": 53,
+              "regime_0_full_mature_origins": 85
+            }
+          }
+        },
+        "Test": {
+          "start_date": "2026-06-01",
+          "end_date": "2026-11-11",
+          "first_ts": "2026-06-01 00:00:00+08:00",
+          "last_ts": "2026-11-11 00:00:00+08:00",
+          "total_rows": 164,
+          "observed_rows": 164,
+          "regime_1_obs_rows": 50,
+          "regime_0_obs_rows": 114,
+          "regime_1_ratio": 0.3049,
+          "horizons": {
+            "H7": {
+              "H": 7,
+              "n_blocks": 7,
+              "block_size": 1,
+              "full_mature_origins_in_segment": 158,
+              "valid_eval_origins_in_segment": 164,
+              "regime_1_full_mature_origins": 44,
+              "regime_0_full_mature_origins": 114
+            },
+            "H14": {
+              "H": 14,
+              "n_blocks": 7,
+              "block_size": 2,
+              "full_mature_origins_in_segment": 151,
+              "valid_eval_origins_in_segment": 159,
+              "regime_1_full_mature_origins": 37,
+              "regime_0_full_mature_origins": 114
+            }
+          }
+        }
+      },
+      "split_extended_20261120_stats": {
+        "F": {
+          "start_date": "2024-01-01",
+          "end_date": "2025-07-31",
+          "first_ts": "2024-01-01 00:00:00+08:00",
+          "last_ts": "2025-07-31 00:00:00+08:00",
+          "total_rows": 578,
+          "observed_rows": 578,
+          "regime_1_obs_rows": 138,
+          "regime_0_obs_rows": 440,
+          "regime_1_ratio": 0.2388,
+          "horizons": {
+            "H7": {
+              "H": 7,
+              "n_blocks": 7,
+              "block_size": 1,
+              "full_mature_origins_in_segment": 572,
+              "valid_eval_origins_in_segment": 578,
+              "regime_1_full_mature_origins": 138,
+              "regime_0_full_mature_origins": 434
+            },
+            "H14": {
+              "H": 14,
+              "n_blocks": 7,
+              "block_size": 2,
+              "full_mature_origins_in_segment": 565,
+              "valid_eval_origins_in_segment": 578,
+              "regime_1_full_mature_origins": 138,
+              "regime_0_full_mature_origins": 427
+            }
+          }
+        },
+        "C": {
+          "start_date": "2025-08-01",
+          "end_date": "2025-12-31",
+          "first_ts": "2025-08-01 00:00:00+08:00",
+          "last_ts": "2025-12-31 00:00:00+08:00",
+          "total_rows": 153,
+          "observed_rows": 153,
+          "regime_1_obs_rows": 36,
+          "regime_0_obs_rows": 117,
+          "regime_1_ratio": 0.2353,
+          "horizons": {
+            "H7": {
+              "H": 7,
+              "n_blocks": 7,
+              "block_size": 1,
+              "full_mature_origins_in_segment": 147,
+              "valid_eval_origins_in_segment": 153,
+              "regime_1_full_mature_origins": 36,
+              "regime_0_full_mature_origins": 111
+            },
+            "H14": {
+              "H": 14,
+              "n_blocks": 7,
+              "block_size": 2,
+              "full_mature_origins_in_segment": 140,
+              "valid_eval_origins_in_segment": 153,
+              "regime_1_full_mature_origins": 36,
+              "regime_0_full_mature_origins": 104
+            }
+          }
+        },
+        "P": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-08-31",
+          "first_ts": "2026-01-01 00:00:00+08:00",
+          "last_ts": "2026-08-31 00:00:00+08:00",
+          "total_rows": 243,
+          "observed_rows": 243,
+          "regime_1_obs_rows": 91,
+          "regime_0_obs_rows": 152,
+          "regime_1_ratio": 0.3745,
+          "horizons": {
+            "H7": {
+              "H": 7,
+              "n_blocks": 7,
+              "block_size": 1,
+              "full_mature_origins_in_segment": 237,
+              "valid_eval_origins_in_segment": 243,
+              "regime_1_full_mature_origins": 91,
+              "regime_0_full_mature_origins": 146
+            },
+            "H14": {
+              "H": 14,
+              "n_blocks": 7,
+              "block_size": 2,
+              "full_mature_origins_in_segment": 230,
+              "valid_eval_origins_in_segment": 243,
+              "regime_1_full_mature_origins": 91,
+              "regime_0_full_mature_origins": 139
+            }
+          }
+        },
+        "Test": {
+          "start_date": "2026-09-01",
+          "end_date": "2026-11-20",
+          "first_ts": "2026-09-01 00:00:00+08:00",
+          "last_ts": "2026-11-20 00:00:00+08:00",
+          "total_rows": 81,
+          "observed_rows": 80,
+          "regime_1_obs_rows": 25,
+          "regime_0_obs_rows": 55,
+          "regime_1_ratio": 0.3125,
+          "horizons": {
+            "H7": {
+              "H": 7,
+              "n_blocks": 7,
+              "block_size": 1,
+              "full_mature_origins_in_segment": 74,
+              "valid_eval_origins_in_segment": 74,
+              "regime_1_full_mature_origins": 25,
+              "regime_0_full_mature_origins": 49
+            },
+            "H14": {
+              "H": 14,
+              "n_blocks": 7,
+              "block_size": 2,
+              "full_mature_origins_in_segment": 67,
+              "valid_eval_origins_in_segment": 67,
+              "regime_1_full_mature_origins": 18,
+              "regime_0_full_mature_origins": 49
+            }
+          }
+        }
+      }
+    },
+    "1h": {
+      "raw_file": "<INDUSTRIAL_DATA_ROOT>/raw/warehouse_1h.parquet",
+      "raw_sha256": "b32cbea109d630773c3f91a6acd7b12fc08f98d65a74792234312bb490d17085",
+      "output_file": "<INDUSTRIAL_DATA_ROOT>/processed/warehouse_1h_unified.parquet",
+      "output_sha256": "f7a7008cd5ccd8805d06fac968a64a4a66a6d0e6fe026318027b33edf661d118",
+      "rows": 25320,
+      "observed_rows": 25319,
+      "missing_rows": 1,
+      "first_observed_ts": "2024-01-01 00:00:00+08:00",
+      "last_observed_ts": "2026-11-20 22:00:00+08:00",
+      "n_total_columns": 44,
+      "n_model_covariates": 33,
+      "model_covariates": [
+        "dow",
+        "is_weekend",
+        "is_statutory_holiday",
+        "dow_1",
+        "dow_2",
+        "dow_3",
+        "dow_4",
+        "dow_5",
+        "dow_6",
+        "dow_7",
+        "month_sin",
+        "month_cos",
+        "day_of_month_pos",
+        "cny_window",
+        "cny_rel_pos",
+        "cny_pre",
+        "cny_low",
+        "cny_recovery",
+        "is_platform_promo",
+        "is_promo_preheat",
+        "is_promo_official_sale",
+        "is_promo_wave_open",
+        "promo_rel_pos",
+        "promo_type_nianhuo",
+        "promo_type_38",
+        "promo_type_618",
+        "promo_type_88",
+        "promo_type_double11",
+        "promo_type_double12",
+        "hour_sin",
+        "hour_cos",
+        "is_evening_20_23",
+        "is_promo_evening_20_23"
+      ],
+      "horizon_specs": [
+        {
+          "H": 24,
+          "block_size": 6,
+          "role": "primary",
+          "desc": "未来1天（4块×6步=每6小时成熟一块），适配日级排班与零截断灾后回落窗"
+        },
+        {
+          "H": 72,
+          "block_size": 24,
+          "role": "primary",
+          "desc": "未来3天（3块×24步=每天成熟一块），大纲Table 3主设与零截断边界"
+        },
+        {
+          "H": 168,
+          "block_size": 24,
+          "role": "stress_test",
+          "desc": "未来7天（7块×24步=每天成熟一块），多天延迟反馈灾后毒化压测"
+        }
+      ],
+      "split_current_20261110_stats": {
+        "F": {
+          "start_date": "2024-01-01",
+          "end_date": "2025-07-31",
+          "first_ts": "2024-01-01 00:00:00+08:00",
+          "last_ts": "2025-07-31 23:00:00+08:00",
+          "total_rows": 13872,
+          "observed_rows": 13872,
+          "regime_1_obs_rows": 3072,
+          "regime_0_obs_rows": 10800,
+          "regime_1_ratio": 0.2215,
+          "horizons": {
+            "H24": {
+              "H": 24,
+              "n_blocks": 4,
+              "block_size": 6,
+              "full_mature_origins_in_segment": 13849,
+              "valid_eval_origins_in_segment": 13872,
+              "regime_1_full_mature_origins": 3072,
+              "regime_0_full_mature_origins": 10777
+            },
+            "H72": {
+              "H": 72,
+              "n_blocks": 3,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 13801,
+              "valid_eval_origins_in_segment": 13872,
+              "regime_1_full_mature_origins": 3072,
+              "regime_0_full_mature_origins": 10729
+            },
+            "H168": {
+              "H": 168,
+              "n_blocks": 7,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 13705,
+              "valid_eval_origins_in_segment": 13872,
+              "regime_1_full_mature_origins": 3072,
+              "regime_0_full_mature_origins": 10633
+            }
+          }
+        },
+        "C": {
+          "start_date": "2025-08-01",
+          "end_date": "2025-12-31",
+          "first_ts": "2025-08-01 00:00:00+08:00",
+          "last_ts": "2025-12-31 23:00:00+08:00",
+          "total_rows": 3672,
+          "observed_rows": 3672,
+          "regime_1_obs_rows": 824,
+          "regime_0_obs_rows": 2848,
+          "regime_1_ratio": 0.2244,
+          "horizons": {
+            "H24": {
+              "H": 24,
+              "n_blocks": 4,
+              "block_size": 6,
+              "full_mature_origins_in_segment": 3649,
+              "valid_eval_origins_in_segment": 3672,
+              "regime_1_full_mature_origins": 824,
+              "regime_0_full_mature_origins": 2825
+            },
+            "H72": {
+              "H": 72,
+              "n_blocks": 3,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 3601,
+              "valid_eval_origins_in_segment": 3672,
+              "regime_1_full_mature_origins": 824,
+              "regime_0_full_mature_origins": 2777
+            },
+            "H168": {
+              "H": 168,
+              "n_blocks": 7,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 3505,
+              "valid_eval_origins_in_segment": 3672,
+              "regime_1_full_mature_origins": 824,
+              "regime_0_full_mature_origins": 2681
+            }
+          }
+        },
+        "P": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-05-31",
+          "first_ts": "2026-01-01 00:00:00+08:00",
+          "last_ts": "2026-05-31 23:00:00+08:00",
+          "total_rows": 3624,
+          "observed_rows": 3624,
+          "regime_1_obs_rows": 1536,
+          "regime_0_obs_rows": 2088,
+          "regime_1_ratio": 0.4238,
+          "horizons": {
+            "H24": {
+              "H": 24,
+              "n_blocks": 4,
+              "block_size": 6,
+              "full_mature_origins_in_segment": 3601,
+              "valid_eval_origins_in_segment": 3624,
+              "regime_1_full_mature_origins": 1513,
+              "regime_0_full_mature_origins": 2088
+            },
+            "H72": {
+              "H": 72,
+              "n_blocks": 3,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 3553,
+              "valid_eval_origins_in_segment": 3624,
+              "regime_1_full_mature_origins": 1465,
+              "regime_0_full_mature_origins": 2088
+            },
+            "H168": {
+              "H": 168,
+              "n_blocks": 7,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 3457,
+              "valid_eval_origins_in_segment": 3624,
+              "regime_1_full_mature_origins": 1369,
+              "regime_0_full_mature_origins": 2088
+            }
+          }
+        },
+        "Test": {
+          "start_date": "2026-06-01",
+          "end_date": "2026-11-11",
+          "first_ts": "2026-06-01 00:00:00+08:00",
+          "last_ts": "2026-11-11 23:00:00+08:00",
+          "total_rows": 3936,
+          "observed_rows": 3936,
+          "regime_1_obs_rows": 1160,
+          "regime_0_obs_rows": 2776,
+          "regime_1_ratio": 0.2947,
+          "horizons": {
+            "H24": {
+              "H": 24,
+              "n_blocks": 4,
+              "block_size": 6,
+              "full_mature_origins_in_segment": 3913,
+              "valid_eval_origins_in_segment": 3936,
+              "regime_1_full_mature_origins": 1137,
+              "regime_0_full_mature_origins": 2776
+            },
+            "H72": {
+              "H": 72,
+              "n_blocks": 3,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 3865,
+              "valid_eval_origins_in_segment": 3936,
+              "regime_1_full_mature_origins": 1089,
+              "regime_0_full_mature_origins": 2776
+            },
+            "H168": {
+              "H": 168,
+              "n_blocks": 7,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 3769,
+              "valid_eval_origins_in_segment": 3936,
+              "regime_1_full_mature_origins": 993,
+              "regime_0_full_mature_origins": 2776
+            }
+          }
+        }
+      },
+      "split_extended_20261120_stats": {
+        "F": {
+          "start_date": "2024-01-01",
+          "end_date": "2025-07-31",
+          "first_ts": "2024-01-01 00:00:00+08:00",
+          "last_ts": "2025-07-31 23:00:00+08:00",
+          "total_rows": 13872,
+          "observed_rows": 13872,
+          "regime_1_obs_rows": 3072,
+          "regime_0_obs_rows": 10800,
+          "regime_1_ratio": 0.2215,
+          "horizons": {
+            "H24": {
+              "H": 24,
+              "n_blocks": 4,
+              "block_size": 6,
+              "full_mature_origins_in_segment": 13849,
+              "valid_eval_origins_in_segment": 13872,
+              "regime_1_full_mature_origins": 3072,
+              "regime_0_full_mature_origins": 10777
+            },
+            "H72": {
+              "H": 72,
+              "n_blocks": 3,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 13801,
+              "valid_eval_origins_in_segment": 13872,
+              "regime_1_full_mature_origins": 3072,
+              "regime_0_full_mature_origins": 10729
+            },
+            "H168": {
+              "H": 168,
+              "n_blocks": 7,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 13705,
+              "valid_eval_origins_in_segment": 13872,
+              "regime_1_full_mature_origins": 3072,
+              "regime_0_full_mature_origins": 10633
+            }
+          }
+        },
+        "C": {
+          "start_date": "2025-08-01",
+          "end_date": "2025-12-31",
+          "first_ts": "2025-08-01 00:00:00+08:00",
+          "last_ts": "2025-12-31 23:00:00+08:00",
+          "total_rows": 3672,
+          "observed_rows": 3672,
+          "regime_1_obs_rows": 824,
+          "regime_0_obs_rows": 2848,
+          "regime_1_ratio": 0.2244,
+          "horizons": {
+            "H24": {
+              "H": 24,
+              "n_blocks": 4,
+              "block_size": 6,
+              "full_mature_origins_in_segment": 3649,
+              "valid_eval_origins_in_segment": 3672,
+              "regime_1_full_mature_origins": 824,
+              "regime_0_full_mature_origins": 2825
+            },
+            "H72": {
+              "H": 72,
+              "n_blocks": 3,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 3601,
+              "valid_eval_origins_in_segment": 3672,
+              "regime_1_full_mature_origins": 824,
+              "regime_0_full_mature_origins": 2777
+            },
+            "H168": {
+              "H": 168,
+              "n_blocks": 7,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 3505,
+              "valid_eval_origins_in_segment": 3672,
+              "regime_1_full_mature_origins": 824,
+              "regime_0_full_mature_origins": 2681
+            }
+          }
+        },
+        "P": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-08-31",
+          "first_ts": "2026-01-01 00:00:00+08:00",
+          "last_ts": "2026-08-31 23:00:00+08:00",
+          "total_rows": 5832,
+          "observed_rows": 5832,
+          "regime_1_obs_rows": 2164,
+          "regime_0_obs_rows": 3668,
+          "regime_1_ratio": 0.3711,
+          "horizons": {
+            "H24": {
+              "H": 24,
+              "n_blocks": 4,
+              "block_size": 6,
+              "full_mature_origins_in_segment": 5809,
+              "valid_eval_origins_in_segment": 5832,
+              "regime_1_full_mature_origins": 2164,
+              "regime_0_full_mature_origins": 3645
+            },
+            "H72": {
+              "H": 72,
+              "n_blocks": 3,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 5761,
+              "valid_eval_origins_in_segment": 5832,
+              "regime_1_full_mature_origins": 2164,
+              "regime_0_full_mature_origins": 3597
+            },
+            "H168": {
+              "H": 168,
+              "n_blocks": 7,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 5665,
+              "valid_eval_origins_in_segment": 5832,
+              "regime_1_full_mature_origins": 2164,
+              "regime_0_full_mature_origins": 3501
+            }
+          }
+        },
+        "Test": {
+          "start_date": "2026-09-01",
+          "end_date": "2026-11-20",
+          "first_ts": "2026-09-01 00:00:00+08:00",
+          "last_ts": "2026-11-20 23:00:00+08:00",
+          "total_rows": 1944,
+          "observed_rows": 1943,
+          "regime_1_obs_rows": 580,
+          "regime_0_obs_rows": 1363,
+          "regime_1_ratio": 0.2985,
+          "horizons": {
+            "H24": {
+              "H": 24,
+              "n_blocks": 4,
+              "block_size": 6,
+              "full_mature_origins_in_segment": 1920,
+              "valid_eval_origins_in_segment": 1920,
+              "regime_1_full_mature_origins": 580,
+              "regime_0_full_mature_origins": 1340
+            },
+            "H72": {
+              "H": 72,
+              "n_blocks": 3,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 1872,
+              "valid_eval_origins_in_segment": 1872,
+              "regime_1_full_mature_origins": 580,
+              "regime_0_full_mature_origins": 1292
+            },
+            "H168": {
+              "H": 168,
+              "n_blocks": 7,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 1776,
+              "valid_eval_origins_in_segment": 1776,
+              "regime_1_full_mature_origins": 580,
+              "regime_0_full_mature_origins": 1196
+            }
+          }
+        }
+      }
+    },
+    "15min": {
+      "raw_file": "<INDUSTRIAL_DATA_ROOT>/raw/warehouse_15min.parquet",
+      "raw_sha256": "e50d2f51ee693e498c058c3cb2a4d5407b7f56dce83624af21383a35a06cf18a",
+      "output_file": "<INDUSTRIAL_DATA_ROOT>/processed/warehouse_15min_unified.parquet",
+      "output_sha256": "dcb7534f377808ddb7380981abf2c43904f1c455fa698ab064018fb636acff2f",
+      "rows": 101280,
+      "observed_rows": 101279,
+      "missing_rows": 1,
+      "first_observed_ts": "2024-01-01 00:00:00+08:00",
+      "last_observed_ts": "2026-11-20 23:30:00+08:00",
+      "n_total_columns": 46,
+      "n_model_covariates": 35,
+      "model_covariates": [
+        "dow",
+        "is_weekend",
+        "is_statutory_holiday",
+        "dow_1",
+        "dow_2",
+        "dow_3",
+        "dow_4",
+        "dow_5",
+        "dow_6",
+        "dow_7",
+        "month_sin",
+        "month_cos",
+        "day_of_month_pos",
+        "cny_window",
+        "cny_rel_pos",
+        "cny_pre",
+        "cny_low",
+        "cny_recovery",
+        "is_platform_promo",
+        "is_promo_preheat",
+        "is_promo_official_sale",
+        "is_promo_wave_open",
+        "promo_rel_pos",
+        "promo_type_nianhuo",
+        "promo_type_38",
+        "promo_type_618",
+        "promo_type_88",
+        "promo_type_double11",
+        "promo_type_double12",
+        "hour_sin",
+        "hour_cos",
+        "slot_sin",
+        "slot_cos",
+        "is_evening_20_23",
+        "is_promo_evening_20_23"
+      ],
+      "horizon_specs": [
+        {
+          "H": 96,
+          "block_size": 24,
+          "role": "primary",
+          "desc": "未来1天（4块×24步=每6小时成熟一块），直接对齐算法文档H=96示例并暴露TSFM高频视野盲区"
+        }
+      ],
+      "split_current_20261110_stats": {
+        "F": {
+          "start_date": "2024-01-01",
+          "end_date": "2025-07-31",
+          "first_ts": "2024-01-01 00:00:00+08:00",
+          "last_ts": "2025-07-31 23:45:00+08:00",
+          "total_rows": 55488,
+          "observed_rows": 55488,
+          "regime_1_obs_rows": 12288,
+          "regime_0_obs_rows": 43200,
+          "regime_1_ratio": 0.2215,
+          "horizons": {
+            "H96": {
+              "H": 96,
+              "n_blocks": 4,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 55393,
+              "valid_eval_origins_in_segment": 55488,
+              "regime_1_full_mature_origins": 12288,
+              "regime_0_full_mature_origins": 43105
+            }
+          }
+        },
+        "C": {
+          "start_date": "2025-08-01",
+          "end_date": "2025-12-31",
+          "first_ts": "2025-08-01 00:00:00+08:00",
+          "last_ts": "2025-12-31 23:45:00+08:00",
+          "total_rows": 14688,
+          "observed_rows": 14688,
+          "regime_1_obs_rows": 3296,
+          "regime_0_obs_rows": 11392,
+          "regime_1_ratio": 0.2244,
+          "horizons": {
+            "H96": {
+              "H": 96,
+              "n_blocks": 4,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 14593,
+              "valid_eval_origins_in_segment": 14688,
+              "regime_1_full_mature_origins": 3296,
+              "regime_0_full_mature_origins": 11297
+            }
+          }
+        },
+        "P": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-05-31",
+          "first_ts": "2026-01-01 00:00:00+08:00",
+          "last_ts": "2026-05-31 23:45:00+08:00",
+          "total_rows": 14496,
+          "observed_rows": 14496,
+          "regime_1_obs_rows": 6144,
+          "regime_0_obs_rows": 8352,
+          "regime_1_ratio": 0.4238,
+          "horizons": {
+            "H96": {
+              "H": 96,
+              "n_blocks": 4,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 14401,
+              "valid_eval_origins_in_segment": 14496,
+              "regime_1_full_mature_origins": 6049,
+              "regime_0_full_mature_origins": 8352
+            }
+          }
+        },
+        "Test": {
+          "start_date": "2026-06-01",
+          "end_date": "2026-11-11",
+          "first_ts": "2026-06-01 00:00:00+08:00",
+          "last_ts": "2026-11-11 23:45:00+08:00",
+          "total_rows": 15744,
+          "observed_rows": 15744,
+          "regime_1_obs_rows": 4640,
+          "regime_0_obs_rows": 11104,
+          "regime_1_ratio": 0.2947,
+          "horizons": {
+            "H96": {
+              "H": 96,
+              "n_blocks": 4,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 15649,
+              "valid_eval_origins_in_segment": 15744,
+              "regime_1_full_mature_origins": 4545,
+              "regime_0_full_mature_origins": 11104
+            }
+          }
+        }
+      },
+      "split_extended_20261120_stats": {
+        "F": {
+          "start_date": "2024-01-01",
+          "end_date": "2025-07-31",
+          "first_ts": "2024-01-01 00:00:00+08:00",
+          "last_ts": "2025-07-31 23:45:00+08:00",
+          "total_rows": 55488,
+          "observed_rows": 55488,
+          "regime_1_obs_rows": 12288,
+          "regime_0_obs_rows": 43200,
+          "regime_1_ratio": 0.2215,
+          "horizons": {
+            "H96": {
+              "H": 96,
+              "n_blocks": 4,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 55393,
+              "valid_eval_origins_in_segment": 55488,
+              "regime_1_full_mature_origins": 12288,
+              "regime_0_full_mature_origins": 43105
+            }
+          }
+        },
+        "C": {
+          "start_date": "2025-08-01",
+          "end_date": "2025-12-31",
+          "first_ts": "2025-08-01 00:00:00+08:00",
+          "last_ts": "2025-12-31 23:45:00+08:00",
+          "total_rows": 14688,
+          "observed_rows": 14688,
+          "regime_1_obs_rows": 3296,
+          "regime_0_obs_rows": 11392,
+          "regime_1_ratio": 0.2244,
+          "horizons": {
+            "H96": {
+              "H": 96,
+              "n_blocks": 4,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 14593,
+              "valid_eval_origins_in_segment": 14688,
+              "regime_1_full_mature_origins": 3296,
+              "regime_0_full_mature_origins": 11297
+            }
+          }
+        },
+        "P": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-08-31",
+          "first_ts": "2026-01-01 00:00:00+08:00",
+          "last_ts": "2026-08-31 23:45:00+08:00",
+          "total_rows": 23328,
+          "observed_rows": 23328,
+          "regime_1_obs_rows": 8656,
+          "regime_0_obs_rows": 14672,
+          "regime_1_ratio": 0.3711,
+          "horizons": {
+            "H96": {
+              "H": 96,
+              "n_blocks": 4,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 23233,
+              "valid_eval_origins_in_segment": 23328,
+              "regime_1_full_mature_origins": 8656,
+              "regime_0_full_mature_origins": 14577
+            }
+          }
+        },
+        "Test": {
+          "start_date": "2026-09-01",
+          "end_date": "2026-11-20",
+          "first_ts": "2026-09-01 00:00:00+08:00",
+          "last_ts": "2026-11-20 23:45:00+08:00",
+          "total_rows": 7776,
+          "observed_rows": 7775,
+          "regime_1_obs_rows": 2320,
+          "regime_0_obs_rows": 5455,
+          "regime_1_ratio": 0.2984,
+          "horizons": {
+            "H96": {
+              "H": 96,
+              "n_blocks": 4,
+              "block_size": 24,
+              "full_mature_origins_in_segment": 7680,
+              "valid_eval_origins_in_segment": 7680,
+              "regime_1_full_mature_origins": 2320,
+              "regime_0_full_mature_origins": 5360
+            }
+          }
+        }
+      }
+    }
+  },
+  "data_extension": {
+    "source_file": "UdfReport.xlsx",
+    "source_sha256": "218a1146dc248b44a6e9ad052db610a6c01ca6bf8cd518aa7e331bbd1ea03944",
+    "requested_start_inclusive": "2026-11-12 00:00:00+08:00",
+    "requested_end_exclusive": "2026-11-21 00:00:00+08:00",
+    "source_rows": 103208,
+    "source_quantity": 108670,
+    "first_event_at": "2026-11-12 00:00:09+08:00",
+    "last_event_at": "2026-11-20 23:58:07+08:00",
+    "last_verified_bucket_end": "2026-11-20 23:45:00+08:00",
+    "last_day_source_quantity": 8232,
+    "last_day_complete": false,
+    "coverage_note": "The source contains TM and QTY only. No extraction boundary or reconciled daily total confirms the last bucket, so it and dependent coarser buckets remain unobserved."
+  }
+}

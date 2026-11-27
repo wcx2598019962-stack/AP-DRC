@@ -1,0 +1,225 @@
+view,method,method_label,reference,loss,level,draws,ci_low_pct,ci_high_pct
+Track A All Long-Horizon,base,Base,base,mse,0.95,10000,0.0,0.0
+Track A All Long-Horizon,base,Base,base,mae,0.95,10000,0.0,0.0
+Track A All Long-Horizon,base,Base,full,mse,0.95,10000,-16.547225635356966,-4.718361020196891
+Track A All Long-Horizon,base,Base,full,mae,0.95,10000,-8.207369981915969,-1.233355729436181
+Track A All Long-Horizon,offline,Offline Ridge,base,mse,0.95,10000,-5.217691217356777,0.20713184750588215
+Track A All Long-Horizon,offline,Offline Ridge,base,mae,0.95,10000,-4.354875841309452,-1.3268682876802076
+Track A All Long-Horizon,offline,Offline Ridge,full,mse,0.95,10000,-22.284164990715762,-5.403511727674212
+Track A All Long-Horizon,offline,Offline Ridge,full,mae,0.95,10000,-12.236548125058187,-3.445557899465391
+Track A All Long-Horizon,offline_aligned,Offline Ridge (Aligned alpha-grid),base,mse,0.95,10000,-5.217691217356777,0.20713184750588215
+Track A All Long-Horizon,offline_aligned,Offline Ridge (Aligned alpha-grid),base,mae,0.95,10000,-4.354875841309452,-1.3268682876802076
+Track A All Long-Horizon,offline_aligned,Offline Ridge (Aligned alpha-grid),full,mse,0.95,10000,-22.284164990715762,-5.403511727674212
+Track A All Long-Horizon,offline_aligned,Offline Ridge (Aligned alpha-grid),full,mae,0.95,10000,-12.236548125058187,-3.445557899465391
+Track A All Long-Horizon,raw,Online Ridge Raw,base,mse,0.95,10000,0.14168169673961126,7.9521904961783845
+Track A All Long-Horizon,raw,Online Ridge Raw,base,mae,0.95,10000,-1.0597980861247314,4.471471623431742
+Track A All Long-Horizon,raw,Online Ridge Raw,full,mse,0.95,10000,-4.987786289140033,-1.9698541460822356
+Track A All Long-Horizon,raw,Online Ridge Raw,full,mae,0.95,10000,-2.562788823911037,-1.1211540411637495
+Track A All Long-Horizon,no_covshrink,w/o CovShrinkage (eta=0),base,mse,0.95,10000,4.167552312325532,10.691289707821486
+Track A All Long-Horizon,no_covshrink,w/o CovShrinkage (eta=0),base,mae,0.95,10000,0.9593927983633438,6.039115322437912
+Track A All Long-Horizon,no_covshrink,w/o CovShrinkage (eta=0),full,mse,0.95,10000,-0.02163946313474863,0.042785546804973436
+Track A All Long-Horizon,no_covshrink,w/o CovShrinkage (eta=0),full,mae,0.95,10000,-0.006742549740915249,0.021367613839687494
+Track A All Long-Horizon,iid_homoscedastic,w/o ClusteredHAC & HistBias (Naive iid),base,mse,0.95,10000,0.8329586432467728,8.386003265157385
+Track A All Long-Horizon,iid_homoscedastic,w/o ClusteredHAC & HistBias (Naive iid),base,mae,0.95,10000,-0.7571859092774027,4.719016873207442
+Track A All Long-Horizon,iid_homoscedastic,w/o ClusteredHAC & HistBias (Naive iid),full,mse,0.95,10000,-4.14614526012083,-1.6107274516095271
+Track A All Long-Horizon,iid_homoscedastic,w/o ClusteredHAC & HistBias (Naive iid),full,mae,0.95,10000,-2.1877948130151346,-0.9249096589810916
+Track A All Long-Horizon,no_histbias,w/o HistBias,base,mse,0.95,10000,4.13736726521207,10.618315752443412
+Track A All Long-Horizon,no_histbias,w/o HistBias,base,mae,0.95,10000,1.01717055910981,6.064747471495699
+Track A All Long-Horizon,no_histbias,w/o HistBias,full,mse,0.95,10000,-0.3311819252507774,0.2830391167946016
+Track A All Long-Horizon,no_histbias,w/o HistBias,full,mae,0.95,10000,-0.10016174323731757,0.23424169613149368
+Track A All Long-Horizon,delta_fixed,Delta-Fixed,base,mse,0.95,10000,3.4057384196213563,10.130666335392991
+Track A All Long-Horizon,delta_fixed,Delta-Fixed,base,mae,0.95,10000,0.37799395105568767,5.492424787341179
+Track A All Long-Horizon,delta_fixed,Delta-Fixed,full,mse,0.95,10000,-1.0495198576556182,-0.31427874498245184
+Track A All Long-Horizon,delta_fixed,Delta-Fixed,full,mae,0.95,10000,-0.8389017533653977,-0.3187263003208626
+Track A All Long-Horizon,level1,w/o PathBudget (Level-1 Only),base,mse,0.95,10000,4.009077991201684,10.527461218638427
+Track A All Long-Horizon,level1,w/o PathBudget (Level-1 Only),base,mae,0.95,10000,0.8825489349689146,5.959132135797009
+Track A All Long-Horizon,level1,w/o PathBudget (Level-1 Only),full,mse,0.95,10000,-0.418992263364944,0.051040237435730676
+Track A All Long-Horizon,level1,w/o PathBudget (Level-1 Only),full,mae,0.95,10000,-0.20680239607958956,0.049097152166147004
+Track A All Long-Horizon,channel_budget,Channel-wise PathBudget,base,mse,0.95,10000,4.097338992206279,10.62292233604468
+Track A All Long-Horizon,channel_budget,Channel-wise PathBudget,base,mae,0.95,10000,0.9095945867643469,5.954985349049321
+Track A All Long-Horizon,channel_budget,Channel-wise PathBudget,full,mse,0.95,10000,-0.16079427621229891,0.02818053302762095
+Track A All Long-Horizon,channel_budget,Channel-wise PathBudget,full,mae,0.95,10000,-0.13618023887121047,0.0037291885068798194
+Track A All Long-Horizon,no_block,w/o BlockMaturity,base,mse,0.95,10000,2.5047156747917954,8.924391560128983
+Track A All Long-Horizon,no_block,w/o BlockMaturity,base,mae,0.95,10000,0.182791391417706,4.990077535761087
+Track A All Long-Horizon,no_block,w/o BlockMaturity,full,mse,0.95,10000,-2.464616718168061,-1.284385238925134
+Track A All Long-Horizon,no_block,w/o BlockMaturity,full,mae,0.95,10000,-1.5043417835496058,-0.4455492417837256
+Track A All Long-Horizon,no_prior,w/o PriorAnchor,base,mse,0.95,10000,2.2918954278990116,8.976395448401911
+Track A All Long-Horizon,no_prior,w/o PriorAnchor,base,mae,0.95,10000,1.3534456229840746,6.296347435543105
+Track A All Long-Horizon,no_prior,w/o PriorAnchor,full,mse,0.95,10000,-2.6578759388897217,-1.1986551118261055
+Track A All Long-Horizon,no_prior,w/o PriorAnchor,full,mae,0.95,10000,-0.27525256475672766,0.9111680219670633
+Track A All Long-Horizon,total_shrink,Total-Shrink,base,mse,0.95,10000,2.183306581638448,8.435212211803503
+Track A All Long-Horizon,total_shrink,Total-Shrink,base,mae,0.95,10000,1.2446461989584816,5.564217856113198
+Track A All Long-Horizon,total_shrink,Total-Shrink,full,mse,0.95,10000,-3.208963055722844,-1.6000616470026534
+Track A All Long-Horizon,total_shrink,Total-Shrink,full,mae,0.95,10000,-0.9128397686642197,0.44412668273951705
+Track A All Long-Horizon,full,AP-DRC (Full),base,mse,0.95,10000,4.177115969173889,10.675641579465003
+Track A All Long-Horizon,full,AP-DRC (Full),base,mae,0.95,10000,0.9623041907411037,6.029379065430246
+Track A All Long-Horizon,full,AP-DRC (Full),full,mse,0.95,10000,0.0,0.0
+Track A All Long-Horizon,full,AP-DRC (Full),full,mae,0.95,10000,0.0,0.0
+Track A H=336,base,Base,base,mse,0.95,10000,0.0,0.0
+Track A H=336,base,Base,base,mae,0.95,10000,0.0,0.0
+Track A H=336,base,Base,full,mse,0.95,10000,-14.302356559516353,-3.571968352953806
+Track A H=336,base,Base,full,mae,0.95,10000,-7.980661910186088,-0.5669663393172503
+Track A H=336,offline,Offline Ridge,base,mse,0.95,10000,-4.625107081031365,1.4668350394294778
+Track A H=336,offline,Offline Ridge,base,mae,0.95,10000,-4.529158206619388,-0.6945981631921133
+Track A H=336,offline,Offline Ridge,full,mse,0.95,10000,-21.231648564644768,-2.510759559812625
+Track A H=336,offline,Offline Ridge,full,mae,0.95,10000,-12.489092704404205,-2.228857698922183
+Track A H=336,offline_aligned,Offline Ridge (Aligned alpha-grid),base,mse,0.95,10000,-4.625107081031365,1.4668350394294778
+Track A H=336,offline_aligned,Offline Ridge (Aligned alpha-grid),base,mae,0.95,10000,-4.529158206619388,-0.6945981631921133
+Track A H=336,offline_aligned,Offline Ridge (Aligned alpha-grid),full,mse,0.95,10000,-21.231648564644768,-2.510759559812625
+Track A H=336,offline_aligned,Offline Ridge (Aligned alpha-grid),full,mae,0.95,10000,-12.489092704404205,-2.228857698922183
+Track A H=336,raw,Online Ridge Raw,base,mse,0.95,10000,-0.2730541428191647,8.521971664646024
+Track A H=336,raw,Online Ridge Raw,base,mae,0.95,10000,-1.3511495978263957,5.0100350971521825
+Track A H=336,raw,Online Ridge Raw,full,mse,0.95,10000,-4.402276575750689,-1.5586350401308025
+Track A H=336,raw,Online Ridge Raw,full,mae,0.95,10000,-2.295247569174891,-0.9268316181780968
+Track A H=336,no_covshrink,w/o CovShrinkage (eta=0),base,mse,0.95,10000,3.327988783947712,10.693977097343419
+Track A H=336,no_covshrink,w/o CovShrinkage (eta=0),base,mae,0.95,10000,0.5098470179299126,6.339802530498403
+Track A H=336,no_covshrink,w/o CovShrinkage (eta=0),full,mse,0.95,10000,-0.04347593735801974,0.08271106682557443
+Track A H=336,no_covshrink,w/o CovShrinkage (eta=0),full,mae,0.95,10000,-0.018145528666385455,0.03536895767982213
+Track A H=336,iid_homoscedastic,w/o ClusteredHAC & HistBias (Naive iid),base,mse,0.95,10000,0.0673472014584986,8.781321188796811
+Track A H=336,iid_homoscedastic,w/o ClusteredHAC & HistBias (Naive iid),base,mae,0.95,10000,-1.1607761650427002,5.179483376244338
+Track A H=336,iid_homoscedastic,w/o ClusteredHAC & HistBias (Naive iid),full,mse,0.95,10000,-3.974386026624735,-1.3403395592463843
+Track A H=336,iid_homoscedastic,w/o ClusteredHAC & HistBias (Naive iid),full,mae,0.95,10000,-2.0683310586107324,-0.7913797964393448
+Track A H=336,no_histbias,w/o HistBias,base,mse,0.95,10000,2.892227608922642,10.499072326365816
+Track A H=336,no_histbias,w/o HistBias,base,mae,0.95,10000,0.4251864397384566,6.286142555729836
+Track A H=336,no_histbias,w/o HistBias,full,mse,0.95,10000,-0.6273506397742984,-0.00172845302097799
+Track A H=336,no_histbias,w/o HistBias,full,mae,0.95,10000,-0.22924009142321597,0.12026472830031817
+Track A H=336,delta_fixed,Delta-Fixed,base,mse,0.95,10000,2.977971936971659,10.28706620601201
+Track A H=336,delta_fixed,Delta-Fixed,base,mae,0.95,10000,-0.0035831950184377513,5.855079639712364
+Track A H=336,delta_fixed,Delta-Fixed,full,mse,0.95,10000,-0.7976167585165123,-0.029729093691849222
+Track A H=336,delta_fixed,Delta-Fixed,full,mae,0.95,10000,-0.8447232719451141,-0.1824354783035356
+Track A H=336,level1,w/o PathBudget (Level-1 Only),base,mse,0.95,10000,3.441190224231094,10.631566391891617
+Track A H=336,level1,w/o PathBudget (Level-1 Only),base,mae,0.95,10000,0.5221373133812696,6.287800215346849
+Track A H=336,level1,w/o PathBudget (Level-1 Only),full,mse,0.95,10000,-0.18909886897788944,0.2377348507734192
+Track A H=336,level1,w/o PathBudget (Level-1 Only),full,mae,0.95,10000,-0.11988215182963033,0.10041931898720338
+Track A H=336,channel_budget,Channel-wise PathBudget,base,mse,0.95,10000,3.2549126954797742,10.672492693850998
+Track A H=336,channel_budget,Channel-wise PathBudget,base,mae,0.95,10000,0.5003737149790761,6.326414294365562
+Track A H=336,channel_budget,Channel-wise PathBudget,full,mse,0.95,10000,-0.1515168075056663,0.06935349061289903
+Track A H=336,channel_budget,Channel-wise PathBudget,full,mae,0.95,10000,-0.08960510052932667,0.07644374067271888
+Track A H=336,no_block,w/o BlockMaturity,base,mse,0.95,10000,1.5491478001315073,8.945416899467556
+Track A H=336,no_block,w/o BlockMaturity,base,mae,0.95,10000,-0.6067706749897034,5.1771336911687404
+Track A H=336,no_block,w/o BlockMaturity,full,mse,0.95,10000,-2.6017610930340496,-1.2974209141287836
+Track A H=336,no_block,w/o BlockMaturity,full,mae,0.95,10000,-1.812558162800831,-0.6004889540307872
+Track A H=336,no_prior,w/o PriorAnchor,base,mse,0.95,10000,1.0827956335040794,8.848100862567453
+Track A H=336,no_prior,w/o PriorAnchor,base,mae,0.95,10000,0.4164931298010577,6.404200552531375
+Track A H=336,no_prior,w/o PriorAnchor,full,mse,0.95,10000,-2.962165321738545,-1.4017353517529794
+Track A H=336,no_prior,w/o PriorAnchor,full,mae,0.95,10000,-0.6181839659475683,0.7855738651269198
+Track A H=336,total_shrink,Total-Shrink,base,mse,0.95,10000,1.1218596324967822,8.548860448249966
+Track A H=336,total_shrink,Total-Shrink,base,mae,0.95,10000,0.4482910968823394,5.852536609703759
+Track A H=336,total_shrink,Total-Shrink,full,mse,0.95,10000,-3.2688300715022716,-1.6292355225142925
+Track A H=336,total_shrink,Total-Shrink,full,mae,0.95,10000,-0.7639307822343113,0.207124001998075
+Track A H=336,full,AP-DRC (Full),base,mse,0.95,10000,3.3586914516467776,10.65258141442404
+Track A H=336,full,AP-DRC (Full),base,mae,0.95,10000,0.5236119669544821,6.31638215650366
+Track A H=336,full,AP-DRC (Full),full,mse,0.95,10000,0.0,0.0
+Track A H=336,full,AP-DRC (Full),full,mae,0.95,10000,0.0,0.0
+Track A H=720,base,Base,base,mse,0.95,10000,0.0,0.0
+Track A H=720,base,Base,base,mae,0.95,10000,0.0,0.0
+Track A H=720,base,Base,full,mse,0.95,10000,-23.655544605156088,-3.2638742514753174
+Track A H=720,base,Base,full,mae,0.95,10000,-11.245480779066206,-0.00407805048417049
+Track A H=720,offline,Offline Ridge,base,mse,0.95,10000,-8.206393630452636,0.46177991858021966
+Track A H=720,offline,Offline Ridge,base,mae,0.95,10000,-5.45617808262362,-0.9303954793065896
+Track A H=720,offline,Offline Ridge,full,mse,0.95,10000,-31.49386203609549,-4.124536324970075
+Track A H=720,offline,Offline Ridge,full,mae,0.95,10000,-16.00035895994036,-2.239197713049515
+Track A H=720,offline_aligned,Offline Ridge (Aligned alpha-grid),base,mse,0.95,10000,-8.206393630452636,0.46177991858021966
+Track A H=720,offline_aligned,Offline Ridge (Aligned alpha-grid),base,mae,0.95,10000,-5.45617808262362,-0.9303954793065896
+Track A H=720,offline_aligned,Offline Ridge (Aligned alpha-grid),full,mse,0.95,10000,-31.49386203609549,-4.124536324970075
+Track A H=720,offline_aligned,Offline Ridge (Aligned alpha-grid),full,mae,0.95,10000,-16.00035895994036,-2.239197713049515
+Track A H=720,raw,Online Ridge Raw,base,mse,0.95,10000,-2.09202913482898,10.75418943760189
+Track A H=720,raw,Online Ridge Raw,base,mae,0.95,10000,-2.5468201138677142,6.32303479199613
+Track A H=720,raw,Online Ridge Raw,full,mse,0.95,10000,-6.682626402692254,-1.462637047704173
+Track A H=720,raw,Online Ridge Raw,full,mae,0.95,10000,-3.3569364434628857,-0.8546703181856322
+Track A H=720,no_covshrink,w/o CovShrinkage (eta=0),base,mse,0.95,10000,3.086489489615002,13.470989511243358
+Track A H=720,no_covshrink,w/o CovShrinkage (eta=0),base,mae,0.95,10000,-0.09161541260759917,7.899971969151684
+Track A H=720,no_covshrink,w/o CovShrinkage (eta=0),full,mse,0.95,10000,-0.008885419904328161,0.009126836434048694
+Track A H=720,no_covshrink,w/o CovShrinkage (eta=0),full,mae,0.95,10000,-6.5572636341168676e-06,0.011424385035548558
+Track A H=720,iid_homoscedastic,w/o ClusteredHAC & HistBias (Naive iid),base,mse,0.95,10000,-0.863667265101315,11.322914279956448
+Track A H=720,iid_homoscedastic,w/o ClusteredHAC & HistBias (Naive iid),base,mae,0.95,10000,-2.0651127294198797,6.621043020163706
+Track A H=720,iid_homoscedastic,w/o ClusteredHAC & HistBias (Naive iid),full,mse,0.95,10000,-5.309478166609557,-1.085747145746496
+Track A H=720,iid_homoscedastic,w/o ClusteredHAC & HistBias (Naive iid),full,mae,0.95,10000,-2.776453981769431,-0.6252820140626641
+Track A H=720,no_histbias,w/o HistBias,base,mse,0.95,10000,3.422542187074192,13.624262940661673
+Track A H=720,no_histbias,w/o HistBias,base,mae,0.95,10000,0.09189396414224252,8.024301235448258
+Track A H=720,no_histbias,w/o HistBias,full,mse,0.95,10000,-0.24642072314755825,0.7503580197968719
+Track A H=720,no_histbias,w/o HistBias,full,mae,0.95,10000,-0.0829023271358308,0.4667998354582412
+Track A H=720,delta_fixed,Delta-Fixed,base,mse,0.95,10000,1.9133878508634998,12.783972369529739
+Track A H=720,delta_fixed,Delta-Fixed,base,mae,0.95,10000,-0.7616630182264695,7.289119976775983
+Track A H=720,delta_fixed,Delta-Fixed,full,mse,0.95,10000,-1.5759492947506641,-0.37811663649504174
+Track A H=720,delta_fixed,Delta-Fixed,full,mae,0.95,10000,-1.080149523241993,-0.28155225271455614
+Track A H=720,level1,w/o PathBudget (Level-1 Only),base,mse,0.95,10000,2.6537714490727584,13.207139302560726
+Track A H=720,level1,w/o PathBudget (Level-1 Only),base,mae,0.95,10000,-0.26704419860067125,7.812015166599211
+Track A H=720,level1,w/o PathBudget (Level-1 Only),full,mse,0.95,10000,-0.7881154868577742,0.015166430364460555
+Track A H=720,level1,w/o PathBudget (Level-1 Only),full,mae,0.95,10000,-0.3711357992408703,0.08096045397608163
+Track A H=720,channel_budget,Channel-wise PathBudget,base,mse,0.95,10000,3.0053178517795724,13.387976313548073
+Track A H=720,channel_budget,Channel-wise PathBudget,base,mae,0.95,10000,-0.18788277591167585,7.755866634384233
+Track A H=720,channel_budget,Channel-wise PathBudget,full,mse,0.95,10000,-0.24670879905807552,0.05299362334671064
+Track A H=720,channel_budget,Channel-wise PathBudget,full,mae,0.95,10000,-0.23444106176121446,-0.02404891354940317
+Track A H=720,no_block,w/o BlockMaturity,base,mse,0.95,10000,1.640409453205891,11.789498943817959
+Track A H=720,no_block,w/o BlockMaturity,base,mae,0.95,10000,-0.5471018716808841,6.865327912729705
+Track A H=720,no_block,w/o BlockMaturity,full,mse,0.95,10000,-2.755978208102321,-0.8143589838807701
+Track A H=720,no_block,w/o BlockMaturity,full,mae,0.95,10000,-1.6248952213624024,0.06653313211173069
+Track A H=720,no_prior,w/o PriorAnchor,base,mse,0.95,10000,1.499587497140495,12.067925019660157
+Track A H=720,no_prior,w/o PriorAnchor,base,mae,0.95,10000,0.7439417736640992,8.343841414633836
+Track A H=720,no_prior,w/o PriorAnchor,full,mse,0.95,10000,-2.872154370974846,-0.4422164451194543
+Track A H=720,no_prior,w/o PriorAnchor,full,mae,0.95,10000,-0.3161236870623029,1.55199224766321
+Track A H=720,total_shrink,Total-Shrink,base,mse,0.95,10000,1.5033274118389524,11.213399396450196
+Track A H=720,total_shrink,Total-Shrink,base,mae,0.95,10000,0.6890976885812753,7.189514369190824
+Track A H=720,total_shrink,Total-Shrink,full,mse,0.95,10000,-3.691543165691116,-0.9623575217204369
+Track A H=720,total_shrink,Total-Shrink,full,mae,0.95,10000,-1.4415755742295675,1.068702940324653
+Track A H=720,full,AP-DRC (Full),base,mse,0.95,10000,3.084357042878367,13.471497405200639
+Track A H=720,full,AP-DRC (Full),base,mae,0.95,10000,-0.09588711111716125,7.89479509706475
+Track A H=720,full,AP-DRC (Full),full,mse,0.95,10000,0.0,0.0
+Track A H=720,full,AP-DRC (Full),full,mae,0.95,10000,0.0,0.0
+Track A Drift Subset,base,Base,base,mse,0.95,10000,0.0,0.0
+Track A Drift Subset,base,Base,base,mae,0.95,10000,0.0,0.0
+Track A Drift Subset,base,Base,full,mse,0.95,10000,-92.64243398417143,-41.148843051626024
+Track A Drift Subset,base,Base,full,mae,0.95,10000,-46.427729576515596,-29.299386022555673
+Track A Drift Subset,offline,Offline Ridge,base,mse,0.95,10000,-35.20227082924386,-6.6226816654935785
+Track A Drift Subset,offline,Offline Ridge,base,mae,0.95,10000,-16.861842694616193,-1.28976141207758
+Track A Drift Subset,offline,Offline Ridge,full,mse,0.95,10000,-112.16328097381913,-68.03176644887735
+Track A Drift Subset,offline,Offline Ridge,full,mae,0.95,10000,-59.375211576573136,-36.57098317056986
+Track A Drift Subset,offline_aligned,Offline Ridge (Aligned alpha-grid),base,mse,0.95,10000,-35.20227082924386,-6.6226816654935785
+Track A Drift Subset,offline_aligned,Offline Ridge (Aligned alpha-grid),base,mae,0.95,10000,-16.861842694616193,-1.28976141207758
+Track A Drift Subset,offline_aligned,Offline Ridge (Aligned alpha-grid),full,mse,0.95,10000,-112.16328097381913,-68.03176644887735
+Track A Drift Subset,offline_aligned,Offline Ridge (Aligned alpha-grid),full,mae,0.95,10000,-59.375211576573136,-36.57098317056986
+Track A Drift Subset,raw,Online Ridge Raw,base,mse,0.95,10000,28.384199421385894,46.827175601872284
+Track A Drift Subset,raw,Online Ridge Raw,base,mae,0.95,10000,22.371987877364873,31.134701274467695
+Track A Drift Subset,raw,Online Ridge Raw,full,mse,0.95,10000,-1.0124521684985,-0.1141032009967026
+Track A Drift Subset,raw,Online Ridge Raw,full,mae,0.95,10000,-0.5623287883807955,-0.013931245011504771
+Track A Drift Subset,no_covshrink,w/o CovShrinkage (eta=0),base,mse,0.95,10000,29.33288125737029,47.19524986337272
+Track A Drift Subset,no_covshrink,w/o CovShrinkage (eta=0),base,mae,0.95,10000,22.749580175005686,31.45546957326527
+Track A Drift Subset,no_covshrink,w/o CovShrinkage (eta=0),full,mse,0.95,10000,-0.003286141786382473,0.46109921493130934
+Track A Drift Subset,no_covshrink,w/o CovShrinkage (eta=0),full,mae,0.95,10000,0.007063945524661502,0.19843849908362693
+Track A Drift Subset,iid_homoscedastic,w/o ClusteredHAC & HistBias (Naive iid),base,mse,0.95,10000,28.804946903970002,46.829420809182196
+Track A Drift Subset,iid_homoscedastic,w/o ClusteredHAC & HistBias (Naive iid),base,mae,0.95,10000,22.51683752212716,31.1364338518543
+Track A Drift Subset,iid_homoscedastic,w/o ClusteredHAC & HistBias (Naive iid),full,mse,0.95,10000,-0.7240186772341768,-0.11208536256411974
+Track A Drift Subset,iid_homoscedastic,w/o ClusteredHAC & HistBias (Naive iid),full,mae,0.95,10000,-0.455171142305979,0.033462923270977205
+Track A Drift Subset,no_histbias,w/o HistBias,base,mse,0.95,10000,29.308955562660188,46.92168360422137
+Track A Drift Subset,no_histbias,w/o HistBias,base,mae,0.95,10000,22.69490873370401,31.225805625181508
+Track A Drift Subset,no_histbias,w/o HistBias,full,mse,0.95,10000,-0.5293844926541543,0.4122017185653281
+Track A Drift Subset,no_histbias,w/o HistBias,full,mae,0.95,10000,-0.2873340920298279,0.1477647148923672
+Track A Drift Subset,delta_fixed,Delta-Fixed,base,mse,0.95,10000,28.76542798720867,46.827175601872284
+Track A Drift Subset,delta_fixed,Delta-Fixed,base,mae,0.95,10000,22.322753046300498,31.134701274467695
+Track A Drift Subset,delta_fixed,Delta-Fixed,full,mse,0.95,10000,-0.7283264893753767,-0.1141032009967026
+Track A Drift Subset,delta_fixed,Delta-Fixed,full,mae,0.95,10000,-0.6250675154979801,-0.013931245011504771
+Track A Drift Subset,level1,w/o PathBudget (Level-1 Only),base,mse,0.95,10000,28.46879967865012,47.1375040262973
+Track A Drift Subset,level1,w/o PathBudget (Level-1 Only),base,mae,0.95,10000,22.461008041347746,31.456765259719944
+Track A Drift Subset,level1,w/o PathBudget (Level-1 Only),full,mse,0.95,10000,-0.7253065237427714,-0.02689388696310755
+Track A Drift Subset,level1,w/o PathBudget (Level-1 Only),full,mae,0.95,10000,-0.3166683233868618,0.030907298460204555
+Track A Drift Subset,channel_budget,Channel-wise PathBudget,base,mse,0.95,10000,29.307322288872392,46.92954822269263
+Track A Drift Subset,channel_budget,Channel-wise PathBudget,base,mae,0.95,10000,22.7350835991904,31.130671439035666
+Track A Drift Subset,channel_budget,Channel-wise PathBudget,full,mse,0.95,10000,-0.5084587304262941,0.3962905924554559
+Track A Drift Subset,channel_budget,Channel-wise PathBudget,full,mae,0.95,10000,-0.45709762991262737,0.15686456985972144
+Track A Drift Subset,no_block,w/o BlockMaturity,base,mse,0.95,10000,27.917338806610896,45.47229990007608
+Track A Drift Subset,no_block,w/o BlockMaturity,base,mae,0.95,10000,21.162080156372397,28.17911820544181
+Track A Drift Subset,no_block,w/o BlockMaturity,full,mse,0.95,10000,-3.527485244172566,-0.8814342615989297
+Track A Drift Subset,no_block,w/o BlockMaturity,full,mae,0.95,10000,-4.846967576139981,-1.9229107180405398
+Track A Drift Subset,no_prior,w/o PriorAnchor,base,mse,0.95,10000,29.472036035344477,47.06985695943743
+Track A Drift Subset,no_prior,w/o PriorAnchor,base,mae,0.95,10000,22.656589841636915,31.539383356977446
+Track A Drift Subset,no_prior,w/o PriorAnchor,full,mse,0.95,10000,-1.1300817413206599,0.718220348463824
+Track A Drift Subset,no_prior,w/o PriorAnchor,full,mae,0.95,10000,-0.31394927489475166,0.5094152919269131
+Track A Drift Subset,total_shrink,Total-Shrink,base,mse,0.95,10000,28.211674367080047,43.74101247379667
+Track A Drift Subset,total_shrink,Total-Shrink,base,mae,0.95,10000,21.017565713091656,27.054154049978557
+Track A Drift Subset,total_shrink,Total-Shrink,full,mse,0.95,10000,-6.047787570379931,-0.893629518658025
+Track A Drift Subset,total_shrink,Total-Shrink,full,mae,0.95,10000,-6.563007523740456,-1.7207650060892146
+Track A Drift Subset,full,AP-DRC (Full),base,mse,0.95,10000,29.00029924950195,47.187468440745775
+Track A Drift Subset,full,AP-DRC (Full),base,mae,0.95,10000,22.643899817437063,31.440315249099328
+Track A Drift Subset,full,AP-DRC (Full),full,mse,0.95,10000,0.0,0.0
+Track A Drift Subset,full,AP-DRC (Full),full,mae,0.95,10000,0.0,0.0
